@@ -70,11 +70,12 @@ position:relative;
 header,main,.admin,footer{z-index:1}
 
 header{
-padding:46px 18px 34px;
+padding:55px 18px 36px;
 background:#ffffffaa;
 text-align:center;
 border-bottom:1px solid white;
 }
+
 .menu-toggle{
 position:fixed;
 top:18px;
@@ -98,6 +99,7 @@ height:2.5px;
 background:var(--pink);
 border-radius:2px;
 }
+
 .drawer-backdrop{
 position:fixed;
 inset:0;
@@ -139,21 +141,45 @@ margin:0 0 8px;
 font-size:15px;
 color:var(--dark);
 }
-header small{
-letter-spacing:3px;
-font-weight:800;
-color:var(--pink);
-padding:5px 12px;
-background:white;
-border-radius:20px;
+
+/* YENİ LOGO TASARIMI */
+.brand-title{
+font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+font-size:clamp(38px,10vw,64px);
+font-weight:700;
+letter-spacing:5px;
+line-height:1.05;
+margin:0;
+text-transform:uppercase;
+background:linear-gradient(135deg,#8e3358,#d66a9a,#9c315f,#e59ab8);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+filter:drop-shadow(0px 2px 1px #b94e7920);
 }
-h1{
+.brand-title span{
+display:block;
+font-size:.65em;
+letter-spacing:10px;
+margin-top:8px;
+}
+.brand-line{
+width:100px;
+height:2px;
+background:linear-gradient(90deg,transparent,#b94e79,transparent);
+margin:20px auto 14px;
+}
+.brand-slogan{
 font-family:Georgia,serif;
-font-weight:normal;
-font-size:clamp(30px,8vw,48px);
-margin:18px 0 10px;
+font-style:italic;
+font-size:19px;
+letter-spacing:1px;
+color:#9b456b;
+margin:0;
 }
+
 header p{color:var(--muted)}
+
 main{
 max-width:920px;
 margin:24px auto;
@@ -427,6 +453,8 @@ main,.admin-grid{grid-template-columns:1fr}
 @media(max-width:440px){
 .services{grid-template-columns:1fr}
 .timegrid{grid-template-columns:repeat(3,1fr)}
+.brand-title{letter-spacing:3px}
+.brand-title span{letter-spacing:7px}
 }
 </style>
 </head>
@@ -464,9 +492,16 @@ main,.admin-grid{grid-template-columns:1fr}
 </aside>
 
 <header>
-<small>AYBÜKE NAILS ART</small>
-<h1>Kendine bir zaman ayır.</h1>
-<p>Hizmetlerini seç, tarih ve saatini belirle, randevunu oluştur.</p>
+
+<h1 class="brand-title">
+AYBÜKE
+<span>NAILS ART</span>
+</h1>
+
+<div class="brand-line"></div>
+
+<p class="brand-slogan">Güzellik parmaklarının ucunda</p>
+
 </header>
 
 <main>
@@ -511,7 +546,7 @@ main,.admin-grid{grid-template-columns:1fr}
 </aside>
 </main>
 
-<!-- Telefon ve WhatsApp: Numara yazıyla görünmez -->
+<!-- Telefon ve WhatsApp -->
 <div class="contact-buttons">
 <a class="phone-button" href="tel:+905011203639">☎ Telefon</a>
 <a class="whatsapp-button" href="https://wa.me/905011203639" target="_blank" rel="noopener">WhatsApp</a>
