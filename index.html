@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -6,66 +5,445 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AYBÜKE NAILS ART | Randevu</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--pink:#b94e79;--dark:#8e3358;--pale:#fff1f7;--ink:#38232d;--muted:#7a606e;--line:#efd9e4}
+:root{
+--pink:#b94e79;
+--dark:#8e3358;
+--pale:#fff1f7;
+--ink:#38232d;
+--muted:#7a606e;
+--line:#efd9e4;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#fdf4f8;background-image:radial-gradient(at 12% 15%,#f4c2d788 0,transparent 50%),radial-gradient(at 88% 10%,#fbda ce88 0,transparent 48%),radial-gradient(at 80% 75%,#eebbd477 0,transparent 55%);background-attachment:fixed}
-header{padding:46px 18px 34px;background:#ffffffaa;text-align:center;border-bottom:1px solid white}
-.menu-toggle{position:fixed;top:18px;right:18px;z-index:1001;width:46px;height:46px;border-radius:14px;background:#fffffff0;border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.menu-toggle span{width:22px;height:2.5px;background:var(--pink);border-radius:2px}
-.drawer-backdrop{position:fixed;inset:0;background:#38232d66;z-index:999;opacity:0;pointer-events:none}
-.drawer-backdrop.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;width:min(350px,88vw);height:100vh;background:#fffcfe;z-index:1000;padding:74px 22px 28px;transform:translateX(100%);transition:.3s;overflow:auto;display:flex;flex-direction:column;gap:20px}
+body{
+margin:0;
+min-height:100vh;
+color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+background:#fdf4f8;
+background-image:
+radial-gradient(at 12% 15%,#f4c2d788 0,transparent 50%),
+radial-gradient(at 88% 10%,#fbdace88 0,transparent 48%),
+radial-gradient(at 80% 75%,#eebbd477 0,transparent 55%);
+background-attachment:fixed;
+overflow-x:hidden;
+}
+
+/* Mavi kalpler ve ayıcıklar */
+.decorations{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+z-index:0;
+}
+.decor{
+position:absolute;
+opacity:.22;
+animation:float 7s ease-in-out infinite;
+}
+.heart{
+color:#63b9f7;
+font-size:28px;
+}
+.bear{
+font-size:38px;
+filter:sepia(1) saturate(3) hue-rotate(175deg);
+}
+.decor:nth-child(1){top:12%;left:3%;animation-delay:0s}
+.decor:nth-child(2){top:28%;right:4%;animation-delay:2s}
+.decor:nth-child(3){top:52%;left:2%;animation-delay:1s}
+.decor:nth-child(4){top:72%;right:3%;animation-delay:3s}
+.decor:nth-child(5){top:88%;left:12%;animation-delay:1.5s}
+.decor:nth-child(6){top:8%;right:18%;animation-delay:2.5s}
+.decor:nth-child(7){top:42%;right:12%;animation-delay:4s}
+.decor:nth-child(8){top:62%;left:14%;animation-delay:3.5s}
+@keyframes float{
+0%,100%{transform:translateY(0) rotate(-5deg)}
+50%{transform:translateY(-18px) rotate(5deg)}
+}
+
+header,main,.admin,footer,.menu-toggle,.drawer,.drawer-backdrop{
+position:relative;
+}
+header,main,.admin,footer{z-index:1}
+
+header{
+padding:46px 18px 34px;
+background:#ffffffaa;
+text-align:center;
+border-bottom:1px solid white;
+}
+.menu-toggle{
+position:fixed;
+top:18px;
+right:18px;
+z-index:1001;
+width:46px;
+height:46px;
+border-radius:14px;
+background:#fffffff0;
+border:1px solid var(--line);
+cursor:pointer;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:5px;
+}
+.menu-toggle span{
+width:22px;
+height:2.5px;
+background:var(--pink);
+border-radius:2px;
+}
+.drawer-backdrop{
+position:fixed;
+inset:0;
+background:#38232d66;
+z-index:999;
+opacity:0;
+pointer-events:none;
+transition:.3s;
+}
+.drawer-backdrop.open{
+opacity:1;
+pointer-events:auto;
+}
+.drawer{
+position:fixed;
+top:0;
+right:0;
+width:min(350px,88vw);
+height:100vh;
+background:#fffcfe;
+z-index:1000;
+padding:74px 22px 28px;
+transform:translateX(100%);
+transition:.3s;
+overflow:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
 .drawer.open{transform:translateX(0)}
-.drawer-card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}
-.drawer-card h3{margin:0 0 8px;font-size:15px;color:var(--dark)}
-.contact-link{display:flex;justify-content:space-between;text-decoration:none;background:var(--pale);color:var(--dark);padding:12px;border-radius:12px;font-weight:800;margin-top:8px}
-header small{letter-spacing:3px;font-weight:800;color:var(--pink);padding:5px 12px;background:white;border-radius:20px}
-h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(30px,8vw,48px);margin:18px 0 10px}
+.drawer-card{
+background:white;
+border:1px solid var(--line);
+border-radius:16px;
+padding:16px;
+}
+.drawer-card h3{
+margin:0 0 8px;
+font-size:15px;
+color:var(--dark);
+}
+header small{
+letter-spacing:3px;
+font-weight:800;
+color:var(--pink);
+padding:5px 12px;
+background:white;
+border-radius:20px;
+}
+h1{
+font-family:Georgia,serif;
+font-weight:normal;
+font-size:clamp(30px,8vw,48px);
+margin:18px 0 10px;
+}
 header p{color:var(--muted)}
-main{max-width:920px;margin:24px auto;padding:0 14px;display:grid;grid-template-columns:1fr 315px;gap:18px}
-.panel{background:#ffffffe0;border:1px solid white;border-radius:20px;padding:20px;box-shadow:0 10px 30px #52223810}
+main{
+max-width:920px;
+margin:24px auto;
+padding:0 14px;
+display:grid;
+grid-template-columns:1fr 315px;
+gap:18px;
+}
+.panel{
+background:#ffffffe0;
+border:1px solid white;
+border-radius:20px;
+padding:20px;
+box-shadow:0 10px 30px #52223810;
+}
 h2{font-size:18px;margin:4px 0 14px}
-.sub-hint,.muted{font-size:13px;color:var(--muted);line-height:1.5}
+.sub-hint,.muted{
+font-size:13px;
+color:var(--muted);
+line-height:1.5;
+}
 .sub-hint{margin:-8px 0 12px}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.service{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:12px;cursor:pointer;font-size:14px}
-.service.selected{border:2px solid var(--pink);background:#fbe0ed;color:#7c214b}
-.service .check{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;margin-left:8px}
-.service.selected .check{background:var(--pink);color:white}
-.service .price{display:block;color:var(--pink);font-weight:800;margin-top:4px;font-size:15px}
-.timegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.time{padding:10px 5px;border:1px solid var(--line);border-radius:11px;background:white;cursor:pointer;color:var(--ink);font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+.services{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+}
+.service{
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:100%;
+text-align:left;
+background:white;
+color:var(--ink);
+border:1px solid var(--line);
+border-radius:13px;
+padding:12px;
+cursor:pointer;
+font-size:14px;
+}
+.service.selected{
+border:2px solid var(--pink);
+background:#fbe0ed;
+color:#7c214b;
+}
+.service .check{
+width:22px;
+height:22px;
+border-radius:50%;
+border:1px solid var(--line);
+display:flex;
+align-items:center;
+justify-content:center;
+color:transparent;
+margin-left:8px;
+}
+.service.selected .check{
+background:var(--pink);
+color:white;
+}
+.service .price{
+display:block;
+color:var(--pink);
+font-weight:800;
+margin-top:4px;
+font-size:15px;
+}
+.timegrid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+}
+.time{
+padding:10px 5px;
+border:1px solid var(--line);
+border-radius:11px;
+background:white;
+cursor:pointer;
+color:var(--ink);
+font-weight:600;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:2px;
+}
 .time small{font-size:10px;color:var(--muted)}
-.time.selected{background:var(--pink);color:white;border-color:var(--pink)}
+.time.selected{
+background:var(--pink);
+color:white;
+border-color:var(--pink);
+}
 .time.selected small{color:#ffe4f0}
-.time:disabled{opacity:.45;background:#f5eef1;cursor:not-allowed}
+.time:disabled{
+opacity:.45;
+background:#f5eef1;
+cursor:not-allowed;
+}
 .time:disabled span{text-decoration:line-through}
-input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:15px;margin:4px 0;background:white;color:var(--ink)}
-input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #b94e791f}
-.primary{background:linear-gradient(135deg,#c45783,#a33d67);color:white;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:750;width:100%;cursor:pointer;margin-top:12px}
+input{
+width:100%;
+border:1px solid var(--line);
+border-radius:11px;
+padding:12px;
+font-size:15px;
+margin:4px 0;
+background:white;
+color:var(--ink);
+}
+input:focus{
+outline:none;
+border-color:var(--pink);
+box-shadow:0 0 0 3px #b94e791f;
+}
+.primary{
+background:linear-gradient(135deg,#c45783,#a33d67);
+color:white;
+border:0;
+border-radius:12px;
+padding:14px;
+font-size:16px;
+font-weight:750;
+width:100%;
+cursor:pointer;
+margin-top:12px;
+}
 .primary:disabled{opacity:.6}
-.secondary{background:white;color:var(--pink);border:1px solid var(--pink);border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13px}
-.summary{height:max-content;position:sticky;top:18px}
-.sumrow{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
-.selected-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:195px}
-.tag{background:var(--pale);color:var(--dark);border:1px solid #f2c6da;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:700}
-.tag button{background:none;border:0;color:var(--pink);font-weight:bold;cursor:pointer}
-.sumprice{color:var(--pink);font-size:21px;font-weight:800}
-.notice{padding:12px;background:#eef9f1;color:#245c36;border:1px solid #c6e8cf;border-radius:12px;margin-top:12px;display:none;font-size:14px;font-weight:600}
-.admin{max-width:920px;margin:0 auto 24px;padding:0 14px}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
-.admin-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffcfd}
-.booking{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.admin-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);gap:8px;font-size:13px}
-.inline-form{display:flex;gap:6px;margin-top:8px}
-.slot-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:white;font-size:13px;margin:3px}
-.slot-pill.closed{background:#f5ebef;color:var(--muted);text-decoration:line-through}
-@media(max-width:740px){main,.admin-grid{grid-template-columns:1fr}.summary{position:static}}
-@media(max-width:440px){.services{grid-template-columns:1fr}.timegrid{grid-template-columns:repeat(3,1fr)}}
+.secondary{
+background:white;
+color:var(--pink);
+border:1px solid var(--pink);
+border-radius:10px;
+padding:9px 12px;
+font-weight:700;
+cursor:pointer;
+font-size:13px;
+}
+.summary{
+height:max-content;
+position:sticky;
+top:18px;
+}
+.sumrow{
+padding:12px 0;
+border-bottom:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+gap:8px;
+}
+.selected-tags{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+justify-content:flex-end;
+max-width:195px;
+}
+.tag{
+background:var(--pale);
+color:var(--dark);
+border:1px solid #f2c6da;
+padding:4px 8px;
+border-radius:8px;
+font-size:12px;
+font-weight:700;
+}
+.tag button{
+background:none;
+border:0;
+color:var(--pink);
+font-weight:bold;
+cursor:pointer;
+}
+.sumprice{
+color:var(--pink);
+font-size:21px;
+font-weight:800;
+}
+.notice{
+padding:12px;
+background:#eef9f1;
+color:#245c36;
+border:1px solid #c6e8cf;
+border-radius:12px;
+margin-top:12px;
+display:none;
+font-size:14px;
+font-weight:600;
+}
+.admin{
+max-width:920px;
+margin:0 auto 24px;
+padding:0 14px;
+}
+.admin-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
+margin-top:14px;
+}
+.admin-box{
+border:1px solid var(--line);
+border-radius:14px;
+padding:14px;
+background:#fffcfd;
+}
+.booking{
+padding:12px 0;
+border-bottom:1px solid var(--line);
+font-size:14px;
+}
+.admin-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:8px 0;
+border-bottom:1px solid var(--line);
+gap:8px;
+font-size:13px;
+}
+.inline-form{
+display:flex;
+gap:6px;
+margin-top:8px;
+}
+.slot-pill{
+display:inline-flex;
+align-items:center;
+gap:6px;
+padding:6px 10px;
+border-radius:8px;
+border:1px solid var(--line);
+background:white;
+font-size:13px;
+margin:3px;
+}
+.slot-pill.closed{
+background:#f5ebef;
+color:var(--muted);
+text-decoration:line-through;
+}
+
+/* Telefon ve WhatsApp */
+.contact-buttons{
+position:relative;
+z-index:1;
+display:flex;
+gap:12px;
+justify-content:center;
+margin:20px auto;
+flex-wrap:wrap;
+padding:0 14px;
+}
+.contact-buttons a{
+text-decoration:none;
+color:white;
+padding:14px 24px;
+border-radius:14px;
+font-weight:bold;
+display:inline-block;
+box-shadow:0 6px 16px #00000012;
+transition:transform .2s;
+}
+.contact-buttons a:hover{transform:translateY(-2px)}
+.phone-button{background:#b94e79}
+.whatsapp-button{background:#25D366}
+
+@media(max-width:740px){
+main,.admin-grid{grid-template-columns:1fr}
+.summary{position:static}
+}
+@media(max-width:440px){
+.services{grid-template-columns:1fr}
+.timegrid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
+
 <body>
+
+<!-- Dekoratif mavi kalpler ve ayıcıklar -->
+<div class="decorations" aria-hidden="true">
+<div class="decor heart">🩵</div>
+<div class="decor bear">🧸</div>
+<div class="decor heart">💙</div>
+<div class="decor bear">🧸</div>
+<div class="decor heart">🩵</div>
+<div class="decor bear">🧸</div>
+<div class="decor heart">💙</div>
+<div class="decor heart">🩵</div>
+</div>
 
 <button id="menuToggle" class="menu-toggle" aria-label="Menüyü Aç">
 <span></span><span></span><span></span>
@@ -74,9 +452,6 @@ input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #b94e791f
 <div id="drawerBackdrop" class="drawer-backdrop"></div>
 
 <aside id="navDrawer" class="drawer">
-<div class="drawer-card">
-
-</div>
 
 <div class="drawer-card">
 <h3>YÖNETİCİ GİRİŞİ</h3>
@@ -85,6 +460,7 @@ input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #b94e791f
 <input id="adminPassword" type="password" placeholder="Şifre">
 <button id="adminBtn" class="primary">Yönetici Paneline Gir</button>
 </div>
+
 </aside>
 
 <header>
@@ -94,7 +470,9 @@ input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #b94e791f
 </header>
 
 <main>
+
 <section class="panel">
+
 <h2>1. Hizmetlerini seç</h2>
 <p class="sub-hint">Birden fazla hizmet veya ek işlem seçebilirsin.</p>
 <div id="services" class="services"></div>
@@ -108,23 +486,41 @@ input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #b94e791f
 <h2 style="margin-top:22px">4. Bilgilerin</h2>
 <input id="name" placeholder="Ad soyad" autocomplete="name">
 <input id="phone" placeholder="Telefon numarası" type="tel" autocomplete="tel">
+
 <button id="book" class="primary">Randevu oluştur</button>
 <div id="notice" class="notice"></div>
+
 </section>
 
 <aside class="panel summary">
+
 <small style="letter-spacing:2px;color:var(--pink);font-weight:800">RANDEVU ÖZETİ</small>
 <h2>Seçimlerin</h2>
-<div class="sumrow"><span>Hizmetler</span><div id="sumservice" class="selected-tags"><b>Seçilmedi</b></div></div>
+
+<div class="sumrow">
+<span>Hizmetler</span>
+<div id="sumservice" class="selected-tags"><b>Seçilmedi</b></div>
+</div>
+
 <div class="sumrow"><span>Tarih</span><b id="sumdate">—</b></div>
 <div class="sumrow"><span>Saat</span><b id="sumtime">—</b></div>
 <div class="sumrow"><span>Toplam Ücret</span><b class="sumprice" id="sumprice">—</b></div>
+
 <p class="muted">Randevunuz oluşturulduğunda sistemimize kaydedilir.</p>
+
 </aside>
 </main>
 
+<!-- Telefon ve WhatsApp: Numara yazıyla görünmez -->
+<div class="contact-buttons">
+<a class="phone-button" href="tel:+905011203639">☎ Telefon</a>
+<a class="whatsapp-button" href="https://wa.me/905011203639" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
 <section id="adminSection" class="admin" hidden>
+
 <div class="panel">
+
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
 <h2 style="margin:0">İşletme Yönetim Paneli</h2>
 <div>
@@ -134,6 +530,7 @@ input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #b94e791f
 </div>
 
 <div class="admin-grid">
+
 <div class="admin-box">
 <h3>Saat Yönetimi (<span id="adminSelectedDate"></span>)</h3>
 <div id="adminSlots"></div>
@@ -152,20 +549,23 @@ input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #b94e791f
 <button id="addSrvBtn" class="secondary">Ekle</button>
 </div>
 </div>
+
 </div>
 
 <div class="admin-box" style="margin-top:16px">
 <h3>SENİ SEVİYORUM AYBÜŞ❤️</h3>
-
 </div>
 
 <h2 style="margin-top:22px">Kayıtlı Randevular</h2>
 <div id="bookingList"></div>
 <button id="exportBtn" class="secondary">CSV dışa aktar</button>
+
 </div>
 </section>
 
-<footer style="text-align:center;padding:24px;color:var(--muted);font-size:12px">AYBÜKE NAILS ART</footer>
+<footer style="text-align:center;padding:24px;color:var(--muted);font-size:12px">
+AYBÜKE NAILS ART
+</footer>
 
 <script>
 (() => {
@@ -187,15 +587,21 @@ const DEFAULT_SERVICES = [
 {id:'s11',name:'El bakımı',price:300,label:'300 TL'}
 ];
 
-const DEFAULT_SLOTS=['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+const DEFAULT_SLOTS=[
+'09:00','10:00','11:00','12:00','13:00',
+'14:00','15:00','16:00','17:00','18:00','19:00'
+];
+
 const $=id=>document.getElementById(id);
-const read=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))||def}catch{return def}};
+const read=(key,def)=>{
+try{return JSON.parse(localStorage.getItem(key))||def}
+catch{return def}
+};
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 
 let services=read('aybukeServices_v5',DEFAULT_SERVICES);
 let slots=read('aybukeSlots_v5',DEFAULT_SLOTS);
 let blocked=read('aybukeBlocked_v5',{});
-let contactPhone=read('aybukeContactPhone_v5','');
 let chosenServices=[];
 let chosenTime=null;
 let adminSession=null;
@@ -217,22 +623,6 @@ $('drawerBackdrop').classList.toggle('open',open);
 $('menuToggle').onclick=()=>setDrawer(!$('navDrawer').classList.contains('open'));
 $('drawerBackdrop').onclick=()=>setDrawer(false);
 
-function updateContact(){
-$('contactPhoneText').textContent=contactPhone;
-const digits=contactPhone.replace(/[^+\d]/g,'');
-$('contactPhoneLink').href='tel:'+digits;
-$('adminPhoneInput').value=contactPhone;
-}
-
-$('savePhoneBtn').onclick=()=>{
-const val=$('adminPhoneInput').value.trim();
-if(!val)return;
-contactPhone=val;
-save('aybukeContactPhone_v5',contactPhone);
-updateContact();
-alert('İletişim numarası güncellendi.');
-};
-
 function renderServices(){
 const container=$('services');
 container.innerHTML='';
@@ -242,16 +632,21 @@ const btn=document.createElement('button');
 btn.type='button';
 btn.className='service'+(selected?' selected':'');
 btn.setAttribute('aria-pressed',String(selected));
+
 const info=document.createElement('div');
 const name=document.createElement('b');
 name.textContent=s.name;
+
 const price=document.createElement('span');
 price.className='price';
 price.textContent=s.label||s.price+' TL';
+
 info.append(name,price);
+
 const check=document.createElement('span');
 check.className='check';
 check.textContent='✓';
+
 btn.append(info,check);
 btn.onclick=()=>toggleService(s);
 container.append(btn);
@@ -269,26 +664,32 @@ updateSummary();
 function updateSummary(){
 const container=$('sumservice');
 container.innerHTML='';
+
 if(!chosenServices.length){
 container.textContent='Seçilmedi';
 $('sumprice').textContent='—';
 return;
 }
+
 let total=0,variable=false;
+
 chosenServices.forEach(s=>{
 total+=Number(s.price);
 if(s.variable)variable=true;
+
 const tag=document.createElement('span');
 tag.className='tag';
 tag.append(document.createTextNode(s.name+' '));
+
 const remove=document.createElement('button');
 remove.type='button';
 remove.textContent='×';
-  
 remove.onclick=()=>toggleService(s);
+
 tag.append(remove);
 container.append(tag);
 });
+
 $('sumprice').textContent=total.toLocaleString('tr-TR')+' TL'+(variable?'+':'');
 }
 
@@ -297,6 +698,7 @@ const d=new Date();
 d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
 return d.toISOString().slice(0,10);
 }
+
 $('date').min=today();
 $('date').value=today();
 $('sumdate').textContent=today();
@@ -304,18 +706,21 @@ $('sumdate').textContent=today();
 async function loadBookedTimes(){
 slotLoadFailed=false;
 const {data,error}=await db.rpc('get_booked_slots',{p_date:$('date').value});
+
 if(error){
 console.error(error);
 slotLoadFailed=true;
 bookedTimes=[];
 return;
 }
+
 bookedTimes=(data||[]).map(x=>String(x.booked_time).slice(0,5));
 }
 
 async function drawTimes(){
 const container=$('times');
 container.innerHTML='<p class="muted">Saatler yükleniyor...</p>';
+
 await loadBookedTimes();
 container.innerHTML='';
 
@@ -325,27 +730,35 @@ return;
 }
 
 const date=$('date').value;
+
 slots.sort().forEach(hour=>{
 const isBooked=bookedTimes.includes(hour);
 const isClosed=(blocked[date]||[]).includes(hour);
 const occupied=isBooked||isClosed;
+
 const btn=document.createElement('button');
 btn.type='button';
 btn.className='time'+(chosenTime===hour&&!occupied?' selected':'');
 btn.disabled=occupied;
+
 const time=document.createElement('span');
 time.textContent=hour;
+
 const status=document.createElement('small');
 status.textContent=isBooked?'Dolu':isClosed?'Kapalı':chosenTime===hour?'Seçili':'Müsait';
+
 btn.append(time,status);
+
 btn.onclick=()=>{
 if(occupied)return;
 chosenTime=hour;
 $('sumtime').textContent=hour;
 drawTimes();
 };
+
 container.append(btn);
 });
+
 if(!$('adminSection').hidden)await drawAdminPanels();
 }
 
@@ -360,17 +773,21 @@ $('book').onclick=async()=>{
 const name=$('name').value.trim();
 const phone=$('phone').value.trim();
 const date=$('date').value;
+
 if(!chosenServices.length||!date||!chosenTime||!name||!phone){
 alert('Lütfen hizmet, tarih, saat, ad soyad ve telefon bilgilerini doldurun.');
 return;
 }
+
 if(slotLoadFailed){
 alert('Saat bilgileri alınamadı. Lütfen sayfayı yenileyin.');
 return;
 }
+
 const timeAtSubmit=chosenTime;
 const serviceNames=chosenServices.map(s=>s.name).join(' + ');
 const totalPrice=chosenServices.reduce((sum,s)=>sum+Number(s.price),0);
+
 $('book').disabled=true;
 $('book').textContent='Kaydediliyor...';
 
@@ -389,8 +806,13 @@ $('book').textContent='Randevu oluştur';
 
 if(error){
 console.error(error);
-if(error.code==='23505')notice('Bu saat az önce doldu. Lütfen başka saat seçin.',true);
-else notice('Randevu kaydedilemedi. Biraz sonra tekrar deneyin.',true);
+
+if(error.code==='23505'){
+notice('Bu saat az önce doldu. Lütfen başka saat seçin.',true);
+}else{
+notice('Randevu kaydedilemedi. Biraz sonra tekrar deneyin.',true);
+}
+
 chosenTime=null;
 $('sumtime').textContent='—';
 await drawTimes();
@@ -398,10 +820,12 @@ return;
 }
 
 notice(`✓ Randevunuz oluşturuldu: ${date} saat ${timeAtSubmit} · ${serviceNames} (${totalPrice} TL)`);
+
 chosenTime=null;
 $('sumtime').textContent='—';
 $('name').value='';
 $('phone').value='';
+
 await drawTimes();
 };
 
@@ -415,17 +839,28 @@ $('adminSection').scrollIntoView({behavior:'smooth'});
 $('adminBtn').onclick=async()=>{
 const email=$('adminEmail').value.trim();
 const password=$('adminPassword').value;
-if(!email||!password){alert('E-posta ve şifrenizi girin.');return;}
+
+if(!email||!password){
+alert('E-posta ve şifrenizi girin.');
+return;
+}
+
 $('adminBtn').disabled=true;
 const {data,error}=await db.auth.signInWithPassword({email,password});
 $('adminBtn').disabled=false;
-if(error){alert('Giriş başarısız. E-posta veya şifreyi kontrol edin.');return;}
+
+if(error){
+alert('Giriş başarısız. E-posta veya şifreyi kontrol edin.');
+return;
+}
+
 adminSession=data.session;
 $('adminPassword').value='';
 await openAdmin();
 };
 
 $('closeAdminBtn').onclick=()=>$('adminSection').hidden=true;
+
 $('logoutBtn').onclick=async()=>{
 await db.auth.signOut();
 adminSession=null;
@@ -438,7 +873,6 @@ async function drawAdminPanels(){
 if(!adminSession)return;
 drawAdminSlots();
 drawAdminServices();
-updateContact();
 await drawBookings();
 }
 
@@ -447,34 +881,54 @@ const date=$('date').value;
 $('adminSelectedDate').textContent=date;
 const container=$('adminSlots');
 container.innerHTML='';
+
 const closed=blocked[date]||[];
+
 slots.sort().forEach(hour=>{
 const pill=document.createElement('span');
 pill.className='slot-pill'+(closed.includes(hour)?' closed':'');
+
 const label=document.createElement('b');
 label.textContent=hour;
+
 const toggle=document.createElement('button');
 toggle.className='secondary';
 toggle.style.padding='2px 6px';
 toggle.textContent=closed.includes(hour)?'Aç':'Kapat';
+
 toggle.onclick=async()=>{
 if(!blocked[date])blocked[date]=[];
+
 const i=blocked[date].indexOf(hour);
 if(i>=0)blocked[date].splice(i,1);
 else blocked[date].push(hour);
+
 save('aybukeBlocked_v5',blocked);
-if(chosenTime===hour){chosenTime=null;$('sumtime').textContent='—';}
+
+if(chosenTime===hour){
+chosenTime=null;
+$('sumtime').textContent='—';
+}
+
 await drawTimes();
 };
+
 const remove=document.createElement('button');
 remove.textContent='×';
 remove.style.cssText='border:0;background:none;color:#b94e79;font-weight:bold';
+
 remove.onclick=async()=>{
 slots=slots.filter(x=>x!==hour);
 save('aybukeSlots_v5',slots);
-if(chosenTime===hour){chosenTime=null;$('sumtime').textContent='—';}
+
+if(chosenTime===hour){
+chosenTime=null;
+$('sumtime').textContent='—';
+}
+
 await drawTimes();
 };
+
 pill.append(label,toggle,remove);
 container.append(pill);
 });
@@ -483,25 +937,31 @@ container.append(pill);
 $('addSlotBtn').onclick=async()=>{
 const value=$('newSlotInput').value;
 if(!value)return;
+
 if(!slots.includes(value)){
 slots.push(value);
 save('aybukeSlots_v5',slots);
 await drawTimes();
 }
+
 $('newSlotInput').value='';
 };
 
 function drawAdminServices(){
 const container=$('adminServices');
 container.innerHTML='';
+
 services.forEach((s,index)=>{
 const row=document.createElement('div');
 row.className='admin-row';
+
 const label=document.createElement('span');
 label.textContent=`${s.name} (${s.price} TL)`;
+
 const remove=document.createElement('button');
 remove.className='secondary';
 remove.textContent='Sil';
+
 remove.onclick=()=>{
 services.splice(index,1);
 save('aybukeServices_v5',services);
@@ -510,6 +970,7 @@ renderServices();
 updateSummary();
 drawAdminServices();
 };
+
 row.append(label,remove);
 container.append(row);
 });
@@ -518,9 +979,15 @@ container.append(row);
 $('addSrvBtn').onclick=()=>{
 const name=$('newSrvName').value.trim();
 const price=Number($('newSrvPrice').value);
-if(!name||!price||price<1){alert('Hizmet adı ve fiyat girin.');return;}
+
+if(!name||!price||price<1){
+alert('Hizmet adı ve fiyat girin.');
+return;
+}
+
 services.push({id:'s'+Date.now(),name,price,label:price+' TL'});
 save('aybukeServices_v5',services);
+
 $('newSrvName').value='';
 $('newSrvPrice').value='';
 renderServices();
@@ -530,6 +997,7 @@ drawAdminServices();
 async function drawBookings(){
 const list=$('bookingList');
 list.textContent='Randevular yükleniyor...';
+
 const {data,error}=await db.from('appointments')
 .select('*')
 .eq('status','approved')
@@ -541,28 +1009,45 @@ console.error(error);
 list.textContent='Randevular yüklenemedi. Yönetici girişini kontrol edin.';
 return;
 }
+
 list.innerHTML='';
-if(!data||!data.length){list.textContent='Kayıtlı randevu bulunmuyor.';return;}
+
+if(!data||!data.length){
+list.textContent='Kayıtlı randevu bulunmuyor.';
+return;
+}
 
 data.forEach(booking=>{
 const item=document.createElement('div');
 item.className='booking';
+
 const details=document.createElement('div');
 details.textContent=`${booking.appointment_date} ${String(booking.appointment_time).slice(0,5)} · ${booking.customer_name} (${booking.phone})`;
+
 const service=document.createElement('div');
 service.style.color='var(--pink)';
 service.textContent=`${booking.service} · ${booking.price} TL`;
+
 const cancel=document.createElement('button');
 cancel.className='secondary';
 cancel.style.marginTop='7px';
 cancel.textContent='İptal Et';
+
 cancel.onclick=async()=>{
 if(!confirm('Bu randevuyu iptal etmek istiyor musunuz?'))return;
+
 const {error:deleteError}=await db.from('appointments').delete().eq('id',booking.id);
-if(deleteError){alert('Randevu silinemedi.');console.error(deleteError);return;}
+
+if(deleteError){
+alert('Randevu silinemedi.');
+console.error(deleteError);
+return;
+}
+
 await drawBookings();
 await drawTimes();
 };
+
 item.append(details,service,cancel);
 list.append(item);
 });
@@ -570,12 +1055,32 @@ list.append(item);
 
 $('exportBtn').onclick=async()=>{
 const {data,error}=await db.from('appointments')
-.select('*').eq('status','approved')
-.order('appointment_date').order('appointment_time');
-if(error){alert('Randevular dışa aktarılamadı.');return;}
-const rows=[['Ad','Telefon','Tarih','Saat','Hizmetler','Toplam Fiyat'],
-...(data||[]).map(r=>[r.customer_name,r.phone,r.appointment_date,String(r.appointment_time).slice(0,5),r.service,r.price])];
-const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+.select('*')
+.eq('status','approved')
+.order('appointment_date')
+.order('appointment_time');
+
+if(error){
+alert('Randevular dışa aktarılamadı.');
+return;
+}
+
+const rows=[
+['Ad','Telefon','Tarih','Saat','Hizmetler','Toplam Fiyat'],
+...(data||[]).map(r=>[
+r.customer_name,
+r.phone,
+r.appointment_date,
+String(r.appointment_time).slice(0,5),
+r.service,
+r.price
+])
+];
+
+const csv=rows.map(row=>
+row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')
+).join('\n');
+
 const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
@@ -586,27 +1091,18 @@ URL.revokeObjectURL(url);
 };
 
 async function start(){
-updateContact();
 renderServices();
 updateSummary();
+
 const {data}=await db.auth.getSession();
 adminSession=data.session;
+
 await drawTimes();
 }
+
 start();
 })();
 </script>
-  <div style="display:flex;gap:12px;justify-content:center;margin:20px auto;flex-wrap:wrap;">
-  <a href="tel:+905011203639"
-     style="text-decoration:none;background:#b94e79;color:white;padding:14px 24px;border-radius:14px;font-weight:bold;">
-     ☎ Telefon
-  </a>
 
-  <a href="https://wa.me/905011203639"
-     target="_blank"
-     style="text-decoration:none;background:#25D366;color:white;padding:14px 24px;border-radius:14px;font-weight:bold;">
-     WhatsApp
-  </a>
-</div>
 </body>
 </html>
