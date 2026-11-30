@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AYBÜKE NAILS ART | Randevu</title>
+  <style>
+    :root {
+      --pink: #b94e79;
+      --pink-dark: #8e3358;
+      --pale: #fff1f7;
+      --ink: #38232d;
+      --muted: #7a606e;
+      --line: rgba(239, 217, 228, 0.85);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background-color: #fdf4f8;
+      background-image:
+        radial-gradient(at 12% 15%, rgba(244, 194, 215, 0.55) 0px, transparent 50%),
+        radial-gradient(at 88% 10%, rgba(251, 218, 206, 0.55) 0px, transparent 48%),
+        radial-gradient(at 80% 75%, rgba(238, 187, 212, 0.45) 0px, transparent 55%),
+        radial-gradient(at 15% 85%, rgba(249, 224, 235, 0.7) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Üst Alan ve 3 Çizgi Menü Butonu */
+    header {
+      position: relative;
+      padding: 46px 18px 34px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 249, 252, 0.25) 100%);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+      text-align: center;
+    }
+    .menu-toggle {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 1001;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 20px rgba(82, 34, 56, 0.1);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .menu-toggle:hover {
+      background: var(--pale);
+      border-color: var(--pink);
+      transform: translateY(-1px);
+    }
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      background: var(--pink);
+      border-radius: 2px;
+      transition: all 0.25s ease;
+    }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* Sağdan Açılan Çekmece Menü */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(56, 35, 45, 0.35);
+      backdrop-filter: blur(3px);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(350px, 88vw);
+      height: 100vh;
+      background: rgba(255, 252, 254, 0.96);
+      backdrop-filter: blur(16px);
+      border-left: 1px solid var(--line);
+      box-shadow: -10px 0 35px rgba(56, 35, 45, 0.14);
+      z-index: 1000;
+      padding: 74px 22px 28px;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 15px rgba(82, 34, 56, 0.04);
+    }
+    .drawer-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--pink-dark);
+      letter-spacing: 0.5px;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--pale);
+      color: var(--pink-dark);
+      border: 1px solid #f2c6da;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 16px;
+      margin-top: 8px;
+      transition: 0.15s ease;
+    }
+    .contact-link:hover {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    header small {
+      letter-spacing: 3.5px;
+      font-weight: 800;
+      color: var(--pink);
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 20px;
+      border: 1px solid var(--line);
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: clamp(30px, 8vw, 48px);
+      margin: 14px 0 10px;
+      color: #2f1b24;
+    }
+    header p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    main {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr 315px;
+      gap: 18px;
+    }
+    .panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(82, 34, 56, 0.06);
+    }
+    h2 { font-size: 18px; margin: 4px 0 14px; }
+    .sub-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin: -8px 0 12px;
+    }
+    .services {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .service {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+    .service:hover { border-color: #dfa3be; transform: translateY(-1px); }
+    .service.selected, .service[aria-pressed="true"] {
+      border: 2.5px solid var(--pink);
+      background: #fbe0ed;
+      color: #7c214b;
+      box-shadow: 0 4px 12px rgba(185, 78, 121, 0.14);
+    }
+    .service .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: bold;
+      color: transparent;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+    .service.selected .check {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: white;
+    }
+    .service .price {
+      display: block;
+      color: var(--pink);
+      font-weight: 800;
+      margin-top: 4px;
+      font-size: 15px;
+    }
+    .timegrid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .time {
+      padding: 10px 5px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+    .time small {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .time:hover:not(:disabled) {
+      border-color: var(--pink);
+      background: var(--pale);
+    }
+    .time.selected, .time[aria-pressed="true"] {
+      background: var(--pink);
+      color: white;
+      border-color: var(--pink);
+      box-shadow: 0 4px 12px rgba(185, 78, 121, 0.25);
+    }
+    .time.selected small { color: #ffe4f0; }
+    .time:disabled {
+      opacity: 0.45;
+      background: #f5eef1;
+      cursor: not-allowed;
+    }
+    .time:disabled span { text-decoration: line-through; }
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px;
+      font-size: 15px;
+      margin: 4px 0;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(185, 78, 121, 0.12);
+    }
+    .primary {
+      background: linear-gradient(135deg, #c45783, #a33d67);
+      color: white;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 750;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 12px;
+      box-shadow: 0 6px 16px rgba(185, 78, 121, 0.25);
+      transition: 0.15s ease;
+    }
+    .primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .secondary {
+      background: #fff;
+      color: var(--pink);
+      border: 1px solid var(--pink);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .secondary:hover { background: var(--pale); }
+    .summary { height: max-content; position: sticky; top: 18px; }
+    .sumrow {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .selected-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      max-width: 195px;
+    }
+    .tag {
+      background: var(--pale);
+      color: var(--pink-dark);
+      border: 1px solid #f2c6da;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tag button {
+      background: none;
+      border: none;
+      color: var(--pink);
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .sumprice { color: var(--pink); font-size: 21px; font-weight: 800; }
+    .notice {
+      padding: 12px;
+      background: #eef9f1;
+      color: #245c36;
+      border: 1px solid #c6e8cf;
+      border-radius: 12px;
+      margin-top: 12px;
+      display: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .muted { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* Yönetici Paneli Bölümü (Menüden giriş yapılınca görünür) */
+    .admin { max-width: 920px; margin: 0 auto 24px; padding: 0 14px; }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .admin-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255, 252, 253, 0.9);
+    }
+    .booking {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 8px;
+      font-size: 13px;
+    }
+    .inline-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .slot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 13px;
+      margin: 3px;
+    }
+    .slot-pill.closed {
+      background: #f5ebef;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    @media (max-width: 740px) {
+      main, .admin-grid { grid-template-columns: 1fr; }
+      .summary { position: static; }
+    }
+    @media (max-width: 440px) {
+      .services { grid-template-columns: 1fr; }
+      .timegrid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sağ Üst 3 Çizgi Menü Butonu -->
+<button id="menuToggle" class="menu-toggle" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<!-- Menü Arka Plan Karartma ve Çekmece -->
+<div id="drawerBackdrop" class="drawer-backdrop"></div>
+<aside id="navDrawer" class="drawer" aria-label="Yan Menü">
+  <div class="drawer-card">
+    <h3>İLETİŞİM</h3>
+    <p class="muted" style="margin:0">Sorularınız ve özel tasarım talepleriniz için bize doğrudan ulaşabilirsiniz.</p>
+    <a id="contactPhoneLink" href="tel:+905550000000" class="contact-link">
+      <span id="contactPhoneText">0555 000 00 00</span>
+      <span>📞 Ara</span>
+    </a>
+  </div>
+
+  <div class="drawer-card">
+    <h3>YÖNETİCİ GİRİŞİ</h3>
+    <p class="muted" style="margin:0 0 8px">Randevuları, saatleri ve iletişim numarasını yönetmek için giriş yapın. (Demo PIN: <b>2468</b>)</p>
+    <input id="pin" placeholder="Yönetici PIN" inputmode="numeric" type="password">
+    <button id="adminBtn" class="primary" style="padding:11px;font-size:14px">Yönetici Paneline Gir</button>
+  </div>
+</aside>
+
+<header>
+  <small>AYBÜKE NAILS ART</small>
+  <h1>Kendine bir zaman ayır.</h1>
+  <p>Hizmetlerini seç, tarih ve saatini belirle, randevunu oluştur.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Hizmetlerini seç</h2>
+    <p class="sub-hint">Birden fazla hizmet veya ek işlem seçebilirsin.</p>
+    <div id="services" class="services"></div>
+
+    <h2 style="margin-top:22px">2. Tarih seç</h2>
+    <input id="date" type="date">
+
+    <h2 style="margin-top:22px">3. Saat seç</h2>
+    <div id="times" class="timegrid"></div>
+
+    <h2 style="margin-top:22px">4. Bilgilerin</h2>
+    <input id="name" placeholder="Ad soyad" autocomplete="name">
+    <input id="phone" placeholder="Telefon numarası" type="tel" autocomplete="tel">
+    <button id="book" class="primary">Randevu oluştur</button>
+    <div id="notice" class="notice"></div>
+  </section>
+
+  <aside class="panel summary">
+    <small style="letter-spacing:2px;color:var(--pink);font-weight:800">RANDEVU ÖZETİ</small>
+    <h2>Seçimlerin</h2>
+    <div class="sumrow">
+      <span>Hizmetler</span>
+      <div id="sumservice" class="selected-tags"><b style="color:var(--ink)">Seçilmedi</b></div>
+    </div>
+    <div class="sumrow">
+      <span>Tarih</span>
+      <b id="sumdate">—</b>
+    </div>
+    <div class="sumrow">
+      <span>Saat</span>
+      <b id="sumtime">—</b>
+    </div>
+    <div class="sumrow">
+      <span>Toplam Ücret</span>
+      <b class="sumprice" id="sumprice">—</b>
+    </div>
+    <p class="muted">Demo kayıtları bu cihaz ve tarayıcıda saklanır. Canlı kullanım için ortak veritabanına bağlanması gerekir.</p>
+  </aside>
+</main>
+
+<!-- Yönetici Girişi Yapıldığında Açılan Panel -->
+<section id="adminSection" class="admin" hidden>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <h2 style="margin:0">İşletme Yönetim Paneli</h2>
+      <button id="closeAdminBtn" class="secondary">Paneli Kapat</button>
+    </div>
+
+    <div class="admin-grid">
+      <div class="admin-box">
+        <h3 style="margin:0 0 8px;font-size:16px">Saat Yönetimi (<span id="adminSelectedDate"></span>)</h3>
+        <p class="muted" style="margin:0 0 8px">Seçili tarihteki saatleri kapatıp açabilir veya yeni saat dilimi ekleyebilirsin.</p>
+        <div id="adminSlots"></div>
+        <div class="inline-form">
+          <input id="newSlotInput" type="time" style="padding:8px">
+          <button id="addSlotBtn" class="secondary">Saat Ekle</button>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <h3 style="margin:0 0 8px;font-size:16px">Hizmet & Fiyat Yönetimi</h3>
+        <div id="adminServices" style="max-height:190px;overflow-y:auto"></div>
+        <div class="inline-form" style="flex-wrap:wrap">
+          <input id="newSrvName" placeholder="Yeni hizmet adı" style="padding:8px;flex:1 1 120px">
+          <input id="newSrvPrice" type="number" placeholder="Fiyat (TL)" style="padding:8px;width:95px">
+          <button id="addSrvBtn" class="secondary">Ekle</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-box" style="margin-top:16px">
+      <h3 style="margin:0 0 6px;font-size:16px">Menüdeki İletişim Numarasını Güncelle</h3>
+      <div class="inline-form" style="max-width:400px">
+        <input id="adminPhoneInput" placeholder="Örn: 0555 123 45 67" style="padding:8px">
+        <button id="savePhoneBtn" class="secondary">Kaydet</button>
+      </div>
+    </div>
+
+    <h2 style="margin-top:22px">Kayıtlı Randevular</h2>
+    <div id="bookingList"></div>
+    <div style="margin-top:14px">
+      <button id="exportBtn" class="secondary">CSV dışa aktar</button>
+      <button id="clearBtn" class="secondary" style="margin-left:8px">Demo kayıtlarını sil</button>
+    </div>
+  </div>
+</section>
+
+<footer style="text-align:center;padding:24px;color:var(--muted);font-size:12px">AYBÜKE NAILS ART</footer>
+
+<script>
+(() => {
+  const DEFAULT_SERVICES = [
+    { id: 's1', name: 'Protez tırnak', price: 900, label: '900 TL' },
+    { id: 's2', name: 'Dolgu', price: 700, label: '700 TL' },
+    { id: 's3', name: 'Kalıcı oje', price: 500, label: '500 TL' },
+    { id: 's4', name: 'Rubber base', price: 650, label: '650 TL' },
+    { id: 's5', name: 'Manikür', price: 350, label: '350 TL' },
+    { id: 's6', name: 'Nail art', price: 100, label: '100–300 TL', variable: true },
+    { id: 's7', name: 'Söküm', price: 250, label: '250 TL' },
+    { id: 's8', name: 'Tek tırnak tamiri', price: 100, label: '100–150 TL', variable: true },
+    { id: 's9', name: 'French', price: 150, label: '+150 TL' },
+    { id: 's10', name: 'Taş / özel tasarım', price: 100, label: '+100–300 TL', variable: true },
+    { id: 's11', name: 'El bakımı', price: 300, label: '300 TL' }
+  ];
+
+  const DEFAULT_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
+
+  const KEYS = {
+    bookings: 'aybukeBookings_v5',
+    services: 'aybukeServices_v5',
+    slots: 'aybukeSlots_v5',
+    blocked: 'aybukeBlocked_v5',
+    contactPhone: 'aybukeContactPhone_v5'
+  };
+
+  let chosenServices = [];
+  let chosenTime = null;
+
+  const $ = id => document.getElementById(id);
+  const read = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } };
+  const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+  let services = read(KEYS.services, DEFAULT_SERVICES);
+  let slots = read(KEYS.slots, DEFAULT_SLOTS);
+  let blocked = read(KEYS.blocked, {});
+  let contactPhone = read(KEYS.contactPhone, '0555 000 00 00');
+
+  /* Sağ Üst 3 Çizgi Menü Kontrolleri */
+  function setDrawer(open) {
+    $('menuToggle').classList.toggle('open', open);
+    $('menuToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('navDrawer').classList.toggle('open', open);
+    $('drawerBackdrop').classList.toggle('open', open);
+  }
+  $('menuToggle').onclick = () => setDrawer(!$('navDrawer').classList.contains('open'));
+  $('drawerBackdrop').onclick = () => setDrawer(false);
+
+  function updateContactDisplay() {
+    $('contactPhoneText').textContent = contactPhone;
+    const cleanDigits = contactPhone.replace(/[^+\d]/g, '');
+    $('contactPhoneLink').href = 'tel:' + (cleanDigits || '+905550000000');
+    $('adminPhoneInput').value = contactPhone;
+  }
+  updateContactDisplay();
+
+  $('savePhoneBtn').onclick = () => {
+    const val = $('adminPhoneInput').value.trim();
+    if (!val) return;
+    contactPhone = val;
+    save(KEYS.contactPhone, contactPhone);
+    updateContactDisplay();
+    alert('İletişim numarası güncellendi.');
+  };
+
+  /* Hizmet Listesi ve Çoklu Seçim */
+  function renderServices() {
+    const container = $('services');
+    container.innerHTML = '';
+    services.forEach(srv => {
+      const isSelected = chosenServices.some(x => x.id === srv.id);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'service' + (isSelected ? ' selected' : '');
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      btn.innerHTML = `
+        <div>
+          <b>${srv.name}</b>
+          <span class="price">${srv.label || srv.price + ' TL'}</span>
+        </div>
+        <span class="check">✓</span>
+      `;
+      btn.onclick = () => toggleService(srv);
+      container.append(btn);
+    });
+  }
+
+  function toggleService(srv) {
+    const idx = chosenServices.findIndex(x => x.id === srv.id);
+    if (idx > -1) {
+      chosenServices.splice(idx, 1);
+    } else {
+      chosenServices.push(srv);
+    }
+    renderServices();
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const sumSrv = $('sumservice');
+    const sumPrice = $('sumprice');
+
+    if (!chosenServices.length) {
+      sumSrv.innerHTML = '<b style="color:var(--ink)">Seçilmedi</b>';
+      sumPrice.textContent = '—';
+      return;
+    }
+
+    sumSrv.innerHTML = '';
+    let total = 0;
+    let hasVariable = false;
+
+    chosenServices.forEach(s => {
+      total += Number(s.price);
+      if (s.variable) hasVariable = true;
+
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.innerHTML = `${s.name} <button type="button" title="Çıkar">×</button>`;
+      tag.querySelector('button').onclick = () => toggleService(s);
+      sumSrv.append(tag);
+    });
+
+    sumPrice.textContent = total.toLocaleString('tr-TR') + ' TL' + (hasVariable ? '+' : '');
+  }
+
+  /* Tarih ve Saat Seçimi */
+  const now = new Date();
+  const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $('date').min = localToday;
+  $('date').value = localToday;
+  $('sumdate').textContent = localToday;
+
+  function drawTimes() {
+    const dateVal = $('date').value;
+    const bookings = read(KEYS.bookings, []);
+    const blockedForDate = blocked[dateVal] || [];
+    const container = $('times');
+    container.innerHTML = '';
+
+    slots.sort().forEach(h => {
+      const isBooked = bookings.some(x => x.date === dateVal && x.time === h);
+      const isClosed = blockedForDate.includes(h);
+      const isOccupied = isBooked || isClosed;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'time' + (chosenTime === h && !isOccupied ? ' selected' : '');
+      btn.disabled = isOccupied;
+      btn.setAttribute('aria-pressed', chosenTime === h ? 'true' : 'false');
+
+      const statusText = isBooked ? 'Dolu' : isClosed ? 'Kapalı' : (chosenTime === h ? 'Seçili' : 'Müsait');
+      btn.innerHTML = `<span>${h}</span><small>${statusText}</small>`;
+
+      btn.onclick = () => {
+        if (isOccupied) return;
+        chosenTime = h;
+        $('sumtime').textContent = h;
+        drawTimes();
+      };
+      container.append(btn);
+    });
+
+    if (!$('adminSection').hidden) {
+      drawAdminPanels();
+    }
+  }
+
+  $('date').onchange = () => {
+    chosenTime = null;
+    $('sumdate').textContent = $('date').value;
+    $('sumtime').textContent = '—';
+    drawTimes();
+  };
+
+  /* Randevu Kaydı */
+  $('book').onclick = () => {
+    const n = $('name').value.trim();
+    const p = $('phone').value.trim();
+    const d = $('date').value;
+
+    if (!chosenServices.length || !d || !chosenTime || !n || !p) {
+      alert('Lütfen en az bir hizmet, tarih, saat, ad soyad ve telefon bilgilerini doldurun.');
+      return;
+    }
+
+    const bookings = read(KEYS.bookings, []);
+    if (bookings.some(x => x.date === d && x.time === chosenTime)) {
+      alert('Seçtiğiniz saat az önce doldu. Lütfen başka bir saat seçin.');
+      chosenTime = null;
+      $('sumtime').textContent = '—';
+      drawTimes();
+      return;
+    }
+
+    const serviceNames = chosenServices.map(s => s.name).join(' + ');
+    const totalPrice = chosenServices.reduce((acc, s) => acc + Number(s.price), 0);
+
+    const rec = {
+      name: n,
+      phone: p,
+      service: serviceNames,
+      price: totalPrice,
+      date: d,
+      time: chosenTime
+    };
+
+    bookings.push(rec);
+    save(KEYS.bookings, bookings);
+
+    $('notice').style.display = 'block';
+    $('notice').textContent = `✓ Randevunuz oluşturuldu: ${rec.date} saat ${rec.time} · ${rec.service} (${rec.price} TL)`;
+
+    chosenTime = null;
+    $('sumtime').textContent = '—';
+    drawTimes();
+    if (!$('adminSection').hidden) drawBookings();
+  };
+
+  /* Yönetici Girişi (Menü İçinden) */
+  $('adminBtn').onclick = () => {
+    if ($('pin').value !== '2468') {
+      alert('PIN hatalı. Demo PIN: 2468');
+      return;
+    }
+    setDrawer(false);
+    $('adminSection').hidden = false;
+    drawAdminPanels();
+    $('adminSection').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  $('closeAdminBtn').onclick = () => {
+    $('adminSection').hidden = true;
+  };
+
+  function drawAdminPanels() {
+    drawAdminSlots();
+    drawAdminServices();
+    drawBookings();
+  }
+
+  function drawAdminSlots() {
+    const d = $('date').value;
+    $('adminSelectedDate').textContent = d;
+    const container = $('adminSlots');
+    container.innerHTML = '';
+    const blockedForDate = blocked[d] || [];
+
+    slots.sort().forEach(h => {
+      const isClosed = blockedForDate.includes(h);
+      const pill = document.createElement('span');
+      pill.className = 'slot-pill' + (isClosed ? ' closed' : '');
+      pill.innerHTML = `
+        <b>${h}</b>
+        <button type="button" class="secondary" style="padding:2px 6px;font-size:11px" data-act="toggle">${isClosed ? 'Aç' : 'Kapat'}</button>
+        <button type="button" style="background:none;border:none;color:#b94e79;cursor:pointer;font-weight:bold" data-act="del" title="Saati tamamen sil">×</button>
+      `;
+
+      pill.querySelector('[data-act="toggle"]').onclick = () => {
+        if (!blocked[d]) blocked[d] = [];
+        const idx = blocked[d].indexOf(h);
+        if (idx > -1) blocked[d].splice(idx, 1);
+        else blocked[d].push(h);
+        save(KEYS.blocked, blocked);
+        if (chosenTime === h) { chosenTime = null; $('sumtime').textContent = '—'; }
+        drawTimes();
+      };
+
+      pill.querySelector('[data-act="del"]').onclick = () => {
+        slots = slots.filter(x => x !== h);
+        save(KEYS.slots, slots);
+        if (chosenTime === h) { chosenTime = null; $('sumtime').textContent = '—'; }
+        drawTimes();
+      };
+
+      container.append(pill);
+    });
+  }
+
+  $('addSlotBtn').onclick = () => {
+    const val = $('newSlotInput').value;
+    if (!val) return;
+    if (!slots.includes(val)) {
+      slots.push(val);
+      save(KEYS.slots, slots);
+      drawTimes();
+    }
+    $('newSlotInput').value = '';
+  };
+
+  function drawAdminServices() {
+    const container = $('adminServices');
+    container.innerHTML = '';
+    services.forEach((s, idx) => {
+      const row = document.createElement('div');
+      row.className = 'admin-row';
+      row.innerHTML = `
+        <span><b>${s.name}</b> (${s.price} TL)</span>
+        <button type="button" class="secondary" style="padding:3px 8px;font-size:11px">Sil</button>
+      `;
+      row.querySelector('button').onclick = () => {
+        services.splice(idx, 1);
+        save(KEYS.services, services);
+        chosenServices = chosenServices.filter(x => x.id !== s.id);
+        renderServices();
+        updateSummary();
+        drawAdminServices();
+      };
+      container.append(row);
+    });
+  }
+
+  $('addSrvBtn').onclick = () => {
+    const name = $('newSrvName').value.trim();
+    const price = Number($('newSrvPrice').value);
+    if (!name || !price) {
+      alert('Hizmet adı ve fiyat girin.');
+      return;
+    }
+    services.push({
+      id: 's' + Date.now(),
+      name,
+      price,
+      label: price + ' TL'
+    });
+    save(KEYS.services, services);
+    $('newSrvName').value = '';
+    $('newSrvPrice').value = '';
+    renderServices();
+    drawAdminServices();
+  };
+
+  function drawBookings() {
+    const list = $('bookingList');
+    const a = read(KEYS.bookings, []).sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time));
+    list.innerHTML = '';
+    if (!a.length) {
+      list.textContent = 'Kayıt bulunmuyor.';
+      return;
+    }
+    a.forEach((r, i) => {
+      const d = document.createElement('div');
+      d.className = 'booking';
+      d.innerHTML = `<b>${r.date} ${r.time}</b> · ${r.name} (${r.phone})<br><span style="color:var(--pink)">${r.service}</span> · <b>${r.price} TL</b> `;
+      const del = document.createElement('button');
+      del.textContent = 'İptal Et / Sil';
+      del.className = 'secondary';
+      del.style.marginLeft = '8px';
+      del.style.padding = '4px 8px';
+      del.onclick = () => {
+        const arr = read(KEYS.bookings, []);
+        arr.splice(i, 1);
+        save(KEYS.bookings, arr);
+        drawBookings();
+        drawTimes();
+      };
+      d.append(del);
+      list.append(d);
+    });
+  }
+
+  $('exportBtn').onclick = () => {
+    const a = read(KEYS.bookings, []);
+    const csv = 'Ad,Telefon,Tarih,Saat,Hizmetler,Toplam Fiyat\n' + a.map(r =>
+      [r.name, r.phone, r.date, r.time, r.service, r.price].map(x => '"' + String(x).replaceAll('"', '""') + '"').join(',')
+    ).join('\n');
+    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'aybuke-nails-art-randevular.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  $('clearBtn').onclick = () => {
+    if (confirm('Demo kayıtlarının tümü silinsin mi?')) {
+      localStorage.removeItem(KEYS.bookings);
+      drawBookings();
+      drawTimes();
+    }
+  };
+
+  renderServices();
+  drawTimes();
+})();
+</script>
+</body>
+</html>
