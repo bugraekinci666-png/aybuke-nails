@@ -155,11 +155,8 @@ input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #b94e791f
 </div>
 
 <div class="admin-box" style="margin-top:16px">
-<h3>Menüdeki İletişim Numarasını Güncelle</h3>
-<div class="inline-form">
-<input id="adminPhoneInput" placeholder="Telefon numarası">
-<button id="savePhoneBtn" class="secondary">Kaydet</button>
-</div>
+<h3>SENİ SEVİYORUM AYBÜŞ❤️</h3>
+
 </div>
 
 <h2 style="margin-top:22px">Kayıtlı Randevular</h2>
@@ -198,7 +195,7 @@ const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 let services=read('aybukeServices_v5',DEFAULT_SERVICES);
 let slots=read('aybukeSlots_v5',DEFAULT_SLOTS);
 let blocked=read('aybukeBlocked_v5',{});
-let contactPhone=read('aybukeContactPhone_v5','0555 000 00 00');
+let contactPhone=read('aybukeContactPhone_v5','');
 let chosenServices=[];
 let chosenTime=null;
 let adminSession=null;
