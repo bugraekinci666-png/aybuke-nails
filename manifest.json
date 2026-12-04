@@ -1,0 +1,15 @@
+{
+  "name": "AYBÜKE NAILS ART",
+  "short_name": "Aybüke Nails",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf4f8",
+  "theme_color": "#b94e79",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23b94e79'/%3E%3Ctext x='96' y='130' font-family='Georgia,serif' font-size='104' fill='white' text-anchor='middle' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

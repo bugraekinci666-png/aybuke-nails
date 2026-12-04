@@ -3,1173 +3,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="o5ZEUPjnBzdpJMz0M0AIcVk-ijLK0NTo8K8VpJW5NMc" />
 <title>AYBÜKE NAILS ART | Randevu</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<meta name="description" content="AYBÜKE NAILS ART — Güzellik parmaklarının ucunda. Online tırnak randevusu oluşturun.">
+<meta property="og:title" content="AYBÜKE NAILS ART | Online Randevu">
+<meta property="og:description" content="Güzellik parmaklarının ucunda. Hizmetinizi seçin, saniyeler içinde randevunuzu oluşturun.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aybuke-nails-art.pages.dev">
+<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fdf4f8'/%3E%3Cstop offset='1' stop-color='%23f4c2d7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='url(%23g)'/%3E%3Ctext x='600' y='290' font-family='Georgia,serif' font-size='72' fill='%238e3358' text-anchor='middle' font-weight='bold'%3EAYB%C3%9CKE NAILS ART%3C/text%3E%3Ctext x='600' y='370' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%239b456b' text-anchor='middle'%3EG%C3%BCzellik parmaklar%C4%B1n%C4%B1n ucunda%3C/text%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b94e79'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='white' text-anchor='middle' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23b94e79'/%3E%3Ctext x='90' y='122' font-family='Georgia,serif' font-size='96' fill='white' text-anchor='middle' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.json"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
---pink:#b94e79;
---dark:#8e3358;
---pale:#fff1f7;
---ink:#38232d;
---muted:#7a606e;
---line:#efd9e4;
-}
+:root{--pink:#b94e79;--dark:#8e3358;--pale:#fff1f7;--ink:#38232d;--muted:#7a606e;--line:#efd9e4}
 *{box-sizing:border-box}
-body{
-margin:0;
-min-height:100vh;
-color:var(--ink);
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-background:#fdf4f8;
-background-image:
-radial-gradient(at 12% 15%,#f4c2d788 0,transparent 50%),
-radial-gradient(at 88% 10%,#fbdace88 0,transparent 48%),
-radial-gradient(at 80% 75%,#eebbd477 0,transparent 55%);
-background-attachment:fixed;
-overflow-x:hidden;
-}
-
-/* Dekor */
-.decorations{
-position:fixed;
-inset:0;
-pointer-events:none;
-overflow:hidden;
-z-index:0;
-}
-.decor{
-position:absolute;
-opacity:.22;
-animation:float 7s ease-in-out infinite;
-}
-.heart{font-size:28px;color:#63b9f7}
-.bear{
-font-size:38px;
-filter:sepia(1) saturate(3) hue-rotate(175deg);
-}
-.decor:nth-child(1){top:12%;left:3%}
-.decor:nth-child(2){top:28%;right:4%;animation-delay:2s}
-.decor:nth-child(3){top:52%;left:2%;animation-delay:1s}
-.decor:nth-child(4){top:72%;right:3%;animation-delay:3s}
-.decor:nth-child(5){top:88%;left:12%;animation-delay:1.5s}
-.decor:nth-child(6){top:8%;right:18%;animation-delay:2.5s}
-.decor:nth-child(7){top:42%;right:12%;animation-delay:4s}
-.decor:nth-child(8){top:62%;left:14%;animation-delay:3.5s}
-
-@keyframes float{
-0%,100%{transform:translateY(0) rotate(-5deg)}
-50%{transform:translateY(-18px) rotate(5deg)}
-}
-
-/* Sosyal ikonlar */
-.social{
-position:absolute;
-top:15px;
-right:14px;
-display:flex;
-gap:6px;
-z-index:5;
-}
-.social a{
-width:35px;
-height:35px;
-display:flex;
-align-items:center;
-justify-content:center;
-border-radius:10px;
-background:#fff;
-border:1px solid #f0d6e2;
-box-shadow:0 3px 10px #5222380c;
-text-decoration:none;
-transition:.2s;
-}
-.social a:hover{transform:translateY(-2px)}
-.social svg{width:18px;height:18px}
-.social .phone{color:#b94e79}
-.social .wa{color:#25b967}
-.social .insta{color:#c24e85}
-
-/* Header */
-header{
-position:relative;
-padding:70px 18px 32px;
-background:#ffffffaa;
-text-align:center;
-border-bottom:1px solid white;
-z-index:1;
-}
-
-/* İmza logo */
-.brand-title{
-font-family:"Segoe Script","Snell Roundhand","Brush Script MT",cursive;
-font-size:clamp(48px,12vw,76px);
-font-weight:500;
-letter-spacing:1px;
-line-height:1.15;
-margin:0;
-background:linear-gradient(135deg,#8e3358,#d66a9a,#9c315f,#e59ab8);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-filter:drop-shadow(0px 2px 1px #b94e7920);
-}
-.brand-title span{
-display:block;
-font-family:"Palatino Linotype",Georgia,serif;
-font-size:19px;
-letter-spacing:8px;
-margin-top:6px;
-font-weight:500;
-}
-.brand-line{
-width:90px;
-height:1.5px;
-background:linear-gradient(90deg,transparent,#b94e79,transparent);
-margin:16px auto 13px;
-}
-.brand-slogan{
-font-family:Georgia,serif;
-font-style:italic;
-font-size:17px;
-letter-spacing:1px;
-color:#9b456b;
-margin:0;
-}
-header p{color:var(--muted)}
-
-/* Ana alan */
-main{
-position:relative;
-z-index:1;
-max-width:920px;
-margin:24px auto;
-padding:0 14px;
-display:grid;
-grid-template-columns:1fr 315px;
-gap:18px;
-}
-.panel{
-background:#ffffffe0;
-border:1px solid white;
-border-radius:20px;
-padding:20px;
-box-shadow:0 10px 30px #52223810;
-}
-h2{font-size:18px;margin:4px 0 14px}
-.sub-hint,.muted{
-font-size:13px;
-color:var(--muted);
-line-height:1.5;
-}
-.sub-hint{margin:-8px 0 12px}
-
-.services{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:9px;
-}
-.service{
-display:flex;
-justify-content:space-between;
-align-items:center;
-width:100%;
-text-align:left;
-background:white;
-color:var(--ink);
-border:1px solid var(--line);
-border-radius:13px;
-padding:12px;
-cursor:pointer;
-font-size:14px;
-transition:.2s;
-}
-.service.selected{
-border:2px solid var(--pink);
-background:#fbe0ed;
-color:#7c214b;
-}
-.service .check{
-width:22px;
-height:22px;
-border-radius:50%;
-border:1px solid var(--line);
-display:flex;
-align-items:center;
-justify-content:center;
-color:transparent;
-margin-left:8px;
-flex-shrink:0;
-}
-.service.selected .check{
-background:var(--pink);
-color:white;
-}
-.service .price{
-display:block;
-color:var(--pink);
-font-weight:800;
-margin-top:4px;
-font-size:15px;
-}
-
-.timegrid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:8px;
-}
-.time{
-padding:10px 5px;
-border:1px solid var(--line);
-border-radius:11px;
-background:white;
-cursor:pointer;
-color:var(--ink);
-font-weight:600;
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:2px;
-}
-.time small{font-size:10px;color:var(--muted)}
-.time.selected{
-background:var(--pink);
-color:white;
-border-color:var(--pink);
-}
-.time.selected small{color:#ffe4f0}
-.time:disabled{
-opacity:.45;
-background:#f5eef1;
-cursor:not-allowed;
-}
-.time:disabled span{text-decoration:line-through}
-
-input{
-width:100%;
-border:1px solid var(--line);
-border-radius:11px;
-padding:12px;
-font-size:15px;
-margin:4px 0;
-background:white;
-color:var(--ink);
-}
-input:focus{
-outline:none;
-border-color:var(--pink);
-box-shadow:0 0 0 3px #b94e791f;
-}
-.primary{
-background:linear-gradient(135deg,#c45783,#a33d67);
-color:white;
-border:0;
-border-radius:12px;
-padding:14px;
-font-size:16px;
-font-weight:750;
-width:100%;
-cursor:pointer;
-margin-top:12px;
-}
-.primary:disabled{opacity:.6}
-.secondary{
-background:white;
-color:var(--pink);
-border:1px solid var(--pink);
-border-radius:10px;
-padding:9px 12px;
-font-weight:700;
-cursor:pointer;
-font-size:13px;
-}
-.summary{
-height:max-content;
-position:sticky;
-top:18px;
-}
-.sumrow{
-padding:12px 0;
-border-bottom:1px solid var(--line);
-display:flex;
-justify-content:space-between;
-gap:8px;
-}
-.selected-tags{
-display:flex;
-flex-wrap:wrap;
-gap:6px;
-justify-content:flex-end;
-max-width:195px;
-}
-.tag{
-background:var(--pale);
-color:var(--dark);
-border:1px solid #f2c6da;
-padding:4px 8px;
-border-radius:8px;
-font-size:12px;
-font-weight:700;
-}
-.tag button{
-background:none;
-border:0;
-color:var(--pink);
-font-weight:bold;
-cursor:pointer;
-}
-.sumprice{
-color:var(--pink);
-font-size:21px;
-font-weight:800;
-}
-.notice{
-padding:12px;
-background:#eef9f1;
-color:#245c36;
-border:1px solid #c6e8cf;
-border-radius:12px;
-margin-top:12px;
-display:none;
-font-size:14px;
-font-weight:600;
-}
-
-/* Admin */
-.admin{
-position:relative;
-z-index:1;
-max-width:920px;
-margin:0 auto 24px;
-padding:0 14px;
-}
-.admin-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:16px;
-margin-top:14px;
-}
-.admin-box{
-border:1px solid var(--line);
-border-radius:14px;
-padding:14px;
-background:#fffcfd;
-}
-.booking{
-padding:12px 0;
-border-bottom:1px solid var(--line);
-font-size:14px;
-}
-.admin-row{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:8px 0;
-border-bottom:1px solid var(--line);
-gap:8px;
-font-size:13px;
-}
-.inline-form{
-display:flex;
-gap:6px;
-margin-top:8px;
-}
-.slot-pill{
-display:inline-flex;
-align-items:center;
-gap:6px;
-padding:6px 10px;
-border-radius:8px;
-border:1px solid var(--line);
-background:white;
-font-size:13px;
-margin:3px;
-}
-.slot-pill.closed{
-background:#f5ebef;
-color:var(--muted);
-text-decoration:line-through;
-}
-
-/* Admin giriş */
-.admin-login{
-position:relative;
-z-index:1;
-max-width:500px;
-margin:35px auto 20px;
-padding:0 14px;
-}
-.admin-login .panel{padding:17px}
-.admin-login-title{
-text-align:center;
-font-size:13px;
-letter-spacing:1px;
-color:var(--dark);
-font-weight:800;
-margin-bottom:10px;
-}
-.admin-login-toggle{
-width:100%;
-background:#fff;
-border:1px solid var(--line);
-border-radius:12px;
-padding:12px;
-color:var(--dark);
-font-weight:700;
-cursor:pointer;
-}
-.admin-login-content{display:none;margin-top:12px}
-.admin-login-content.open{display:block}
-
-footer{
-position:relative;
-z-index:1;
-text-align:center;
-padding:24px;
-color:var(--muted);
-font-size:12px;
-}
-
-@media(max-width:740px){
-main,.admin-grid{grid-template-columns:1fr}
-.summary{position:static}
-}
-@media(max-width:440px){
-.services{grid-template-columns:1fr}
-.timegrid{grid-template-columns:repeat(3,1fr)}
-.brand-title{font-size:58px}
-.brand-title span{letter-spacing:6px}
-.social{top:12px;right:12px;gap:5px}
-.social a{width:33px;height:33px}
-header{padding-top:65px}
-}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#fdf4f8;background-image:radial-gradient(at 12% 15%,#f4c2d788 0,transparent 50%),radial-gradient(at 88% 10%,#fbdace88 0,transparent 48%),radial-gradient(at 80% 75%,#eebbd477 0,transparent 55%);background-attachment:fixed;overflow-x:hidden}
+.decorations{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.decor{position:absolute;opacity:.22;animation:float 7s ease-in-out infinite}.heart{font-size:28px;color:#63b9f7}.bear{font-size:38px;filter:sepia(1) saturate(3) hue-rotate(175deg)}
+.decor:nth-child(1){top:12%;left:3%}.decor:nth-child(2){top:28%;right:4%;animation-delay:2s}.decor:nth-child(3){top:52%;left:2%;animation-delay:1s}.decor:nth-child(4){top:72%;right:3%;animation-delay:3s}.decor:nth-child(5){top:88%;left:12%;animation-delay:1.5s}.decor:nth-child(6){top:8%;right:18%;animation-delay:2.5s}.decor:nth-child(7){top:42%;right:12%;animation-delay:4s}.decor:nth-child(8){top:62%;left:14%;animation-delay:3.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-18px) rotate(5deg)}}
+.social{position:absolute;top:15px;right:14px;display:flex;gap:6px;z-index:15}.social a,.social button{width:35px;height:35px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#fff;border:1px solid #f0d6e2;box-shadow:0 3px 10px #5222380c;text-decoration:none;transition:.2s;cursor:pointer;padding:0}.social a:hover,.social button:hover{transform:translateY(-2px)}.social svg{width:18px;height:18px}.social .phone{color:#b94e79}.social .wa{color:#25b967}.social .insta{color:#c24885}.social .gear-btn{color:#8e3358;font-size:17px}
+header{position:relative;padding:70px 18px 32px;background:#ffffffaa;text-align:center;border-bottom:1px solid white;z-index:5}
+.brand-title{font-family:"Segoe Script","Snell Roundhand","Brush Script MT",cursive;font-size:clamp(48px,12vw,76px);font-weight:500;letter-spacing:1px;line-height:1.15;margin:0;background:linear-gradient(135deg,#8e3358,#d66a9a,#9c315f,#e59ab8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0px 2px 1px #b94e7920)}
+.brand-title span{display:block;font-family:"Palatino Linotype",Georgia,serif;font-size:19px;letter-spacing:8px;margin-top:6px;font-weight:500}.brand-line{width:90px;height:1.5px;background:linear-gradient(90deg,transparent,#b94e79,transparent);margin:16px auto 13px}.brand-slogan{font-family:Georgia,serif;font-style:italic;font-size:17px;letter-spacing:1px;color:#9b456b;margin:0}header p{color:var(--muted)}
+main{position:relative;z-index:1;max-width:920px;margin:24px auto;padding:0 14px;display:grid;grid-template-columns:1fr 315px;gap:18px}.panel{background:#ffffffe0;border:1px solid white;border-radius:20px;padding:20px;box-shadow:0 10px 30px #52223810}h2{font-size:18px;margin:4px 0 14px}.sub-hint,.muted{font-size:13px;color:var(--muted);line-height:1.5}.sub-hint{margin:-8px 0 12px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:9px}.service{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:12px;cursor:pointer;font-size:14px;transition:.2s}.service.selected{border:2px solid var(--pink);background:#fbe0ed;color:#7c214b}.service .check{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;margin-left:8px;flex-shrink:0}.service.selected .check{background:var(--pink);color:white}.service .price{display:block;color:var(--pink);font-weight:800;margin-top:4px;font-size:15px}
+.timegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.time{padding:10px 5px;border:1px solid var(--line);border-radius:11px;background:white;cursor:pointer;color:var(--ink);font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}.time small{font-size:10px;color:var(--muted)}.time.selected{background:var(--pink);color:white;border-color:var(--pink)}.time.selected small{color:#ffe4f0}.time:disabled{opacity:.45;background:#f5eef1;cursor:not-allowed}.time:disabled span{text-decoration:line-through}
+input,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:15px;margin:4px 0;background:white;color:var(--ink)}input:focus,select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #b94e791f}
+.primary{background:linear-gradient(135deg,#c45783,#a33d67);color:white;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:750;width:100%;cursor:pointer;margin-top:12px}.primary:disabled{opacity:.6}.secondary{background:white;color:var(--pink);border:1px solid var(--pink);border-radius:10px;padding:8px 11px;font-weight:700;cursor:pointer;font-size:12px}.summary{height:max-content;position:sticky;top:18px}.sumrow{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}.selected-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:195px}.tag{background:var(--pale);color:var(--dark);border:1px solid #f2c6da;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:700}.tag button{background:none;border:0;color:var(--pink);font-weight:bold;cursor:pointer}.sumprice{color:var(--pink);font-size:21px;font-weight:800}.notice{padding:12px;background:#eef9f1;color:#245c36;border:1px solid #c6e8cf;border-radius:12px;margin-top:12px;display:none;font-size:14px;font-weight:600}
+.admin{position:relative;z-index:1;max-width:920px;margin:0 auto 24px;padding:0 14px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.admin-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffcfd}.admin-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);gap:8px;font-size:13px}.inline-form{display:flex;gap:6px;margin-top:8px}.slot-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:white;font-size:13px;margin:3px}.slot-pill.closed{background:#f5ebef;color:var(--muted);text-decoration:line-through}
+#adminLogin{position:fixed;top:58px;right:14px;width:min(340px,calc(100vw - 28px));margin:0;z-index:30;display:none}#adminLogin.visible{display:block}#adminLogin .panel{box-shadow:0 12px 40px #52223830;padding:16px}.admin-login-title{font-size:13px;letter-spacing:1px;color:var(--dark);font-weight:800}.duration{display:block;color:var(--muted);font-size:12px;margin-top:3px}.booking-table-wrap{overflow-x:auto}.booking-table{width:100%;border-collapse:collapse;font-size:13px;min-width:780px}.booking-table th,.booking-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.booking-table th{color:var(--dark);background:#fff5f9}.booking-table td button,.booking-table td a{white-space:nowrap}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.stat-card{background:linear-gradient(135deg,#fff,#fff4f9);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat-card small{display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase}.stat-card b{display:block;color:var(--pink);font-size:19px;margin-top:4px}.stat-card span{font-size:11px;color:var(--muted)}
+.wa-btn{display:inline-flex;align-items:center;gap:4px;background:#e8f8ef;color:#1c7c47;border:1px solid #b8e6cb;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}.wa-btn.maint{background:#fff4e5;color:#9a5b13;border-color:#f5d5a7}
+.query-box{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}.query-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;font-size:13px}
+.cancel-badge{display:inline-block;background:#ffe4e6;color:#be123c;border:1px solid #fecdd3;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:800;margin-bottom:4px}
+.cancel-row{background:#fff1f2!important}
+.btn-approve-cancel{background:#be123c;color:#fff;border:0;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer}
+.btn-reject-cancel{background:#fff;color:#15803d;border:1px solid #86efac;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;margin-left:4px}
+footer{position:relative;z-index:1;text-align:center;padding:24px;color:var(--muted);font-size:12px}
+@media(max-width:740px){main,.admin-grid{grid-template-columns:1fr}.summary{position:static}.stats-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:440px){.services{grid-template-columns:1fr}.timegrid{grid-template-columns:repeat(3,1fr)}.brand-title{font-size:58px}.brand-title span{letter-spacing:6px}.social{top:12px;right:12px;gap:5px}.social a,.social button{width:33px;height:33px}header{padding-top:65px}}
 </style>
 </head>
-
 <body>
-
-<div class="decorations" aria-hidden="true">
-<div class="decor heart">🩵</div>
-<div class="decor bear">🧸</div>
-<div class="decor heart">💙</div>
-<div class="decor bear">🧸</div>
-<div class="decor heart">🩵</div>
-<div class="decor bear">🧸</div>
-<div class="decor heart">💙</div>
-<div class="decor heart">🩵</div>
-</div>
-
+<div class="decorations" aria-hidden="true"><div class="decor heart">🩵</div><div class="decor bear">🧸</div><div class="decor heart">💙</div><div class="decor bear">🧸</div><div class="decor heart">🩵</div><div class="decor bear">🧸</div><div class="decor heart">💙</div><div class="decor heart">🩵</div></div>
 <header>
-
 <div class="social">
-
-<a class="phone" href="tel:+905011203639" aria-label="Telefon">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.88.33 1.74.62 2.57a2 2 0 0 1-.45 2.11L8 9.69a16 16 0 0 0 6 6l1.29-1.29a2 2 0 0 1 2.11-.45c.83.29 1.69.5 2.57.62A2 2 0 0 1 22 16.92z"/>
-</svg>
-</a>
-
-<a class="wa" href="https://wa.me/905011203639" target="_blank" rel="noopener" aria-label="WhatsApp">
-<svg viewBox="0 0 24 24" fill="currentColor">
-<path d="M20.52 3.48A11.77 11.77 0 0 0 12.13 0C5.6.28.28 5.32.28 11.85c0 2.09.55 4.13 1.6 5.92L.2 23.8l6.18-1.62a11.86 11.86 0 0 0 5.75 1.47h.01c6.53 0 11.85-5.32 11.85-11.85a11.78 11.78 0 0 0-3.47-8.32zM12.14 21.6a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.95 1.17c-.18.2-.35.23-.65.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.48.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-</svg>
-</a>
-
-<a class="insta" href="https://www.instagram.com/aybuke_nails/" target="_blank" rel="noopener" aria-label="Instagram">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-<rect x="3" y="3" width="18" height="18" rx="5"/>
-<circle cx="12" cy="12" r="4"/>
-<circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-</svg>
-</a>
-
+<a class="phone" href="tel:+905011203639" aria-label="Telefon" title="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.88.33 1.74.62 2.57a2 2 0 0 1-.45 2.11L8 9.69a16 16 0 0 0 6 6l1.29-1.29a2 2 0 0 1 2.11-.45c.83.29 1.69.5 2.57.62A2 2 0 0 1 22 16.92z"/></svg></a>
+<a class="wa" href="https://wa.me/905011203639" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.77 11.77 0 0 0 12.13 0C5.6.28.28 5.32.28 11.85c0 2.09.55 4.13 1.6 5.92L.2 23.8l6.18-1.62a11.86 11.86 0 0 0 5.75 1.47h.01c6.53 0 11.85-5.32 11.85-11.85a11.78 11.78 0 0 0-3.47-8.32zM12.14 21.6a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.95 1.17c-.18.2-.23.23-.65.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.48.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></a>
+<a class="insta" href="https://www.instagram.com/aybuke_nails/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+<button id="adminGear" class="gear-btn" type="button" aria-label="Yönetici girişi" title="İşletme Yönetimi">⚙</button>
 </div>
-
-<h1 class="brand-title">
-AYBÜKE
-<span>NAILS ART</span>
-</h1>
-
-<div class="brand-line"></div>
-<p class="brand-slogan">Güzellik parmaklarının ucunda</p>
-
+<h1 class="brand-title">AYBÜKE<span>NAILS ART</span></h1><div class="brand-line"></div><p class="brand-slogan">Güzellik parmaklarının ucunda</p>
 </header>
 
+<div id="adminLogin"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div class="admin-login-title">İŞLETME YÖNETİMİ</div><button id="hideLoginBtn" class="secondary" type="button">Kapat</button></div><input id="adminEmail" type="email" placeholder="Yönetici e-posta"><input id="adminPassword" type="password" placeholder="Şifre"><button id="adminBtn" class="primary">Yönetici Paneline Gir</button></div></div>
+
 <main>
+<section class="panel"><h2>1. Hizmetlerini seç</h2><p class="sub-hint">Birden fazla hizmet veya ek işlem seçebilirsin.</p><div id="services" class="services"></div>
+<h2 style="margin-top:22px">2. Tarih seç</h2><input id="date" type="date"><h2 style="margin-top:22px">3. Saat seç</h2><div id="times" class="timegrid"></div><h2 style="margin-top:22px">4. Bilgilerin</h2><input id="name" placeholder="Ad soyad (en az 3 harf)" autocomplete="name"><input id="phone" placeholder="Telefon (05XX XXX XX XX)" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel"><button id="book" class="primary">Randevu oluştur</button><div id="notice" class="notice"></div>
 
-<section class="panel">
-
-<h2>1. Hizmetlerini seç</h2>
-<p class="sub-hint">Birden fazla hizmet veya ek işlem seçebilirsin.</p>
-<div id="services" class="services"></div>
-
-<h2 style="margin-top:22px">2. Tarih seç</h2>
-<input id="date" type="date">
-
-<h2 style="margin-top:22px">3. Saat seç</h2>
-<div id="times" class="timegrid"></div>
-
-<h2 style="margin-top:22px">4. Bilgilerin</h2>
-<input id="name" placeholder="Ad soyad" autocomplete="name">
-<input id="phone" placeholder="Telefon numarası" type="tel" autocomplete="tel">
-
-<button id="book" class="primary">Randevu oluştur</button>
-<div id="notice" class="notice"></div>
-
+<div class="query-box">
+<h2 style="margin-bottom:6px">Randevu Sorgula / İptal Talebi</h2>
+<p class="sub-hint" style="margin-top:0">Randevu oluştururken girdiğiniz telefon numarası ile randevularınızı görebilir ve iptal talebi gönderebilirsiniz.</p>
+<div class="inline-form">
+<input id="queryPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="Telefon numaranız (05...)">
+<button id="queryBtn" class="secondary" type="button" style="white-space:nowrap;padding:0 16px">Sorgula</button>
+</div>
+<div id="queryResults"></div>
+</div>
 </section>
 
-<aside class="panel summary">
-<small style="letter-spacing:2px;color:var(--pink);font-weight:800">RANDEVU ÖZETİ</small>
-<h2>Seçimlerin</h2>
-
-<div class="sumrow">
-<span>Hizmetler</span>
-<div id="sumservice" class="selected-tags"><b>Seçilmedi</b></div>
-</div>
-
-<div class="sumrow"><span>Tarih</span><b id="sumdate">—</b></div>
-<div class="sumrow"><span>Saat</span><b id="sumtime">—</b></div>
-<div class="sumrow"><span>Toplam Ücret</span><b class="sumprice" id="sumprice">—</b></div>
-
-<p class="muted">Randevunuz oluşturulduğunda sistemimize kaydedilir.</p>
-</aside>
-
+<aside class="panel summary"><small style="letter-spacing:2px;color:var(--pink);font-weight:800">RANDEVU ÖZETİ</small><h2>Seçimlerin</h2><div class="sumrow"><span>Hizmetler</span><div id="sumservice" class="selected-tags"><b>Seçilmedi</b></div></div><div class="sumrow"><span>Tahmini Süre</span><b id="sumduration">—</b></div><div class="sumrow"><span>Tarih</span><b id="sumdate">—</b></div><div class="sumrow"><span>Saat</span><b id="sumtime">—</b></div><div class="sumrow"><span>Toplam Ücret</span><b class="sumprice" id="sumprice">—</b></div><p class="muted">Randevunuz oluşturulduğunda sistemimize otomatik olarak onaylı kaydedilir.</p></aside>
 </main>
 
-<div class="admin-login">
-<div class="panel">
-<button id="loginToggle" class="admin-login-toggle">⚙ Yönetici Girişi</button>
-<div id="loginContent" class="admin-login-content">
-<div class="admin-login-title">İŞLETME YÖNETİMİ</div>
-<input id="adminEmail" type="email" placeholder="Yönetici e-posta">
-<input id="adminPassword" type="password" placeholder="Şifre">
-<button id="adminBtn" class="primary">Yönetici Paneline Gir</button>
-</div>
-</div>
+<section id="adminSection" class="admin" hidden><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="margin:0">İşletme Yönetim Paneli</h2><div><button id="logoutBtn" class="secondary">Güvenli Çıkış</button><button id="closeAdminBtn" class="secondary">Paneli Kapat</button></div></div>
+
+<div class="stats-grid" id="statsGrid">
+<div class="stat-card"><small>Bugün Ciro</small><b id="statToday">0 TL</b><span id="statTodayCount">0 randevu</span></div>
+<div class="stat-card"><small>Bu Hafta Ciro</small><b id="statWeek">0 TL</b><span id="statWeekCount">0 randevu</span></div>
+<div class="stat-card"><small>Bu Ay Ciro</small><b id="statMonth">0 TL</b><span id="statMonthCount">0 randevu</span></div>
+<div class="stat-card"><small>Toplam Kayıt</small><b id="statTotal">0 TL</b><span id="statTotalCount">0 randevu</span></div>
 </div>
 
-<section id="adminSection" class="admin" hidden>
-
-<div class="panel">
-
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-<h2 style="margin:0">İşletme Yönetim Paneli</h2>
-<div>
-<button id="logoutBtn" class="secondary">Güvenli Çıkış</button>
-<button id="closeAdminBtn" class="secondary">Paneli Kapat</button>
-</div>
-</div>
+<div class="admin-box" style="margin-top:16px"><h3>Telefon Bildirimleri</h3><p class="muted">Yeni randevu veya iptal talebi geldiğinde bu yönetici cihazında bildirim almak için etkinleştirin. iPhone'da site ana ekrana eklenmiş olmalıdır.</p><button id="pushEnable" class="primary" type="button">Bu cihazda bildirimleri aç</button><div id="pushMsg" class="notice"></div></div>
 
 <div class="admin-grid">
-
-<div class="admin-box">
-<h3>Saat Yönetimi (<span id="adminSelectedDate"></span>)</h3>
-<div id="adminSlots"></div>
-<div class="inline-form">
-<input id="newSlotInput" type="time">
-<button id="addSlotBtn" class="secondary">Saat Ekle</button>
-</div>
+<div class="admin-box"><h3>Çalışma Saatleri · <span id="adminSelectedDate"></span></h3><p class="muted" style="margin-top:-6px">Seçili tarihte saatleri kapatıp açabilir veya yeni saat ekleyebilirsiniz.</p><div id="adminSlots"></div><div class="inline-form"><input id="newSlotInput" type="time"><button id="addSlotBtn" class="secondary">Saat Ekle</button></div></div>
+<div class="admin-box"><h3>Hizmet, Fiyat & Süre Yönetimi</h3><div id="adminServices"></div><div class="inline-form" style="flex-wrap:wrap"><input id="newSrvName" placeholder="Yeni hizmet adı" style="flex:2;min-width:140px"><input id="newSrvPrice" type="number" placeholder="Fiyat (TL)" style="flex:1;min-width:85px"><input id="newSrvDuration" type="number" placeholder="Süre (dk)" value="30" style="flex:1;min-width:80px"><button id="addSrvBtn" class="secondary">Ekle</button></div></div>
 </div>
 
-<div class="admin-box">
-<h3>Hizmet & Fiyat Yönetimi</h3>
-<div id="adminServices"></div>
-<div class="inline-form" style="flex-wrap:wrap">
-<input id="newSrvName" placeholder="Yeni hizmet adı">
-<input id="newSrvPrice" type="number" placeholder="Fiyat">
-<button id="addSrvBtn" class="secondary">Ekle</button>
-</div>
-</div>
+<div class="admin-box" style="margin-top:16px;text-align:center"><h3 style="margin:0;color:var(--pink)">SENİ SEVİYORUM AYBÜŞ❤️</h3></div>
 
-</div>
-
-<div class="admin-box" style="margin-top:16px">
-<h3>SENİ SEVİYORUM AYBÜŞ❤️</h3>
-</div>
-
-<h2 style="margin-top:22px">Kayıtlı Randevular</h2>
+<h2 style="margin-top:22px">Kayıtlı Randevular & İptal Talepleri</h2>
+<p class="sub-hint">Müşteri iptal talebi gönderdiğinde en üstte kırmızı uyarı olarak görünür ve onayınızı bekler.</p>
 <div id="bookingList"></div>
-<button id="exportBtn" class="secondary">CSV dışa aktar</button>
+<button id="exportBtn" class="secondary" style="margin-top:12px">CSV dışa aktar</button>
+</div></section>
 
-</div>
-</section>
-
-<footer>
-AYBÜKE NAILS ART
-</footer>
-
+<footer>AYBÜKE NAILS ART</footer>
 <script>
 (() => {
 const SUPABASE_URL = 'https://raevbfqjsswdoxunyomw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_HsthTbIV40yH9TnsDpDoog_htci0jMO';
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let db=null;try{if(window.supabase&&typeof window.supabase.createClient==='function')db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){console.error('Supabase başlatılamadı',e)}
 
 const DEFAULT_SERVICES = [
-{id:'s1',name:'Protez tırnak',price:900,label:'900 TL'},
-{id:'s2',name:'Dolgu',price:700,label:'700 TL'},
-{id:'s3',name:'Kalıcı oje',price:500,label:'500 TL'},
-{id:'s4',name:'Rubber base',price:650,label:'650 TL'},
-{id:'s5',name:'Manikür',price:350,label:'350 TL'},
-{id:'s6',name:'Nail art',price:100,label:'100–300 TL',variable:true},
-{id:'s7',name:'Söküm',price:250,label:'250 TL'},
-{id:'s8',name:'Tek tırnak tamiri',price:100,label:'100–150 TL',variable:true},
-{id:'s9',name:'French',price:150,label:'+150 TL'},
-{id:'s10',name:'Taş / özel tasarım',price:100,label:'+100–300 TL',variable:true},
-{id:'s11',name:'El bakımı',price:300,label:'300 TL'}
+{id:'p1',name:'Protez tırnak + manikür',price:1000,minPrice:1000,maxPrice:1000,duration:150,label:'1.000 TL'},
+{id:'p2',name:'Manikür + oje',price:450,minPrice:450,maxPrice:450,duration:50,label:'450 TL'},
+{id:'p3',name:'Manikür + kalıcı oje',price:600,minPrice:600,maxPrice:600,duration:50,label:'600 TL'},
+{id:'p4',name:'Protez tırnak + manikür + kalıcı oje',price:1200,minPrice:1200,maxPrice:1200,duration:150,label:'1.200 TL'},
+{id:'p5',name:'Nail Art',price:50,minPrice:50,maxPrice:200,duration:30,label:'50–200 TL',variable:true},
+{id:'p6',name:'Protez tırnak çıkarma',price:350,minPrice:350,maxPrice:350,duration:45,label:'350 TL'},
+{id:'p7',name:'Kalıcı oje çıkarma',price:200,minPrice:200,maxPrice:200,duration:30,label:'200 TL'},
+{id:'p8',name:'Tek tırnak tamiri',price:200,minPrice:200,maxPrice:200,duration:20,label:'200 TL'},
+{id:'p9',name:'French',price:250,minPrice:250,maxPrice:250,duration:25,label:'250 TL'},
+{id:'p10',name:'Taş, özel tasarım, sticker',price:50,minPrice:50,maxPrice:300,duration:30,label:'50–300 TL',variable:true},
+{id:'p11',name:'Bakım',price:350,minPrice:350,maxPrice:350,duration:45,label:'350 TL'},
+{id:'p12',name:'İnci tozu + kedi gözü oje',price:170,minPrice:170,maxPrice:170,duration:20,label:'170 TL'},
+{id:'p13',name:'Dolgu',price:150,minPrice:150,maxPrice:150,duration:60,label:'150 TL'}
 ];
-
-const DEFAULT_SLOTS=[
-'09:00','10:00','11:00','12:00','13:00',
-'14:00','15:00','16:00','17:00','18:00','19:00'
-];
-
+const DEFAULT_SLOTS=Array.from({length:15},(_,i)=>{const mins=10*60+i*30;return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')});
 const $=id=>document.getElementById(id);
-
-const read=(key,def)=>{
-try{return JSON.parse(localStorage.getItem(key))||def}
-catch{return def}
-};
-
+const read=(key,def)=>{try{const v=JSON.parse(localStorage.getItem(key));return v!==null?v:def}catch{return def}};
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 
-let services=read('aybukeServices_v5',DEFAULT_SERVICES);
-let slots=read('aybukeSlots_v5',DEFAULT_SLOTS);
-let blocked=read('aybukeBlocked_v5',{});
-let chosenServices=[];
-let chosenTime=null;
-let adminSession=null;
-let bookedTimes=[];
-let slotLoadFailed=false;
+let services=read('aybukeServices_v6',DEFAULT_SERVICES);
+let slots=read('aybukeSlots_v6',DEFAULT_SLOTS);
+let blocked=read('aybukeBlocked_v6',{});
+let chosenServices=[],chosenTime=null,adminSession=null,bookedTimes=[],slotLoadFailed=false;
 
-function notice(message,error=false){
-const el=$('notice');
-el.style.display='block';
-el.style.background=error?'#fff0f0':'#eef9f1';
-el.style.color=error?'#9b2525':'#245c36';
-el.textContent=message;
+function cleanPhone(raw){return String(raw||'').replace(/\D/g,'')}
+function formatWaPhone(raw){
+  let d=cleanPhone(raw);
+  if(d.startsWith('0'))d='90'+d.slice(1);
+  else if(d.length===10)d='90'+d;
+  return d;
+}
+function validateCustomer(name,phone){
+  const cleanName=name.trim();
+  if(cleanName.length<3 || !/[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(cleanName)){
+    return 'Lütfen geçerli bir ad ve soyad girin (en az 3 harf).';
+  }
+  const digits=cleanPhone(phone);
+  if(digits.length<10 || digits.length>11){
+    return 'Telefon numarası 10 veya 11 haneli rakamlardan oluşmalıdır (Örn: 05XX XXX XX XX).';
+  }
+  if(digits.length===11 && !digits.startsWith('05')){
+    return '11 haneli telefon numarası 05 ile başlamalıdır.';
+  }
+  if(digits.length===10 && !digits.startsWith('5')){
+    return '10 haneli telefon numarası 5 ile başlamalıdır.';
+  }
+  return null;
 }
 
-/* Yönetici giriş kutusu */
-$('loginToggle').onclick=()=>{
-$('loginContent').classList.toggle('open');
-};
+$('phone').addEventListener('input',e=>{e.target.value=cleanPhone(e.target.value).slice(0,11)});
+$('queryPhone').addEventListener('input',e=>{e.target.value=cleanPhone(e.target.value).slice(0,11)});
 
-function renderServices(){
-const container=$('services');
-container.innerHTML='';
+function notice(message,error=false){const el=$('notice');el.style.display='block';el.style.background=error?'#fff0f0':'#eef9f1';el.style.color=error?'#9b2525':'#245c36';el.textContent=message}
+$('adminGear').onclick=()=> $('adminLogin').classList.toggle('visible');
+$('hideLoginBtn').onclick=()=> $('adminLogin').classList.remove('visible');
 
-services.forEach(s=>{
-const selected=chosenServices.some(x=>x.id===s.id);
-const btn=document.createElement('button');
-btn.type='button';
-btn.className='service'+(selected?' selected':'');
-btn.setAttribute('aria-pressed',String(selected));
+function renderServices(){const container=$('services');container.innerHTML='';services.forEach(s=>{const selected=chosenServices.some(x=>x.id===s.id);const btn=document.createElement('button');btn.type='button';btn.className='service'+(selected?' selected':'');btn.setAttribute('aria-pressed',String(selected));const info=document.createElement('div');const name=document.createElement('b');name.textContent=s.name;const price=document.createElement('span');price.className='price';price.textContent=s.label||s.price+' TL';const duration=document.createElement('small');duration.className='duration';duration.textContent=(s.duration||30)+' dakika';info.append(name,price,duration);const check=document.createElement('span');check.className='check';check.textContent='✓';btn.append(info,check);btn.onclick=()=>toggleService(s);container.append(btn)})}
 
-const info=document.createElement('div');
-const name=document.createElement('b');
-name.textContent=s.name;
-
-const price=document.createElement('span');
-price.className='price';
-price.textContent=s.label||s.price+' TL';
-
-info.append(name,price);
-
-const check=document.createElement('span');
-check.className='check';
-check.textContent='✓';
-
-btn.append(info,check);
-btn.onclick=()=>toggleService(s);
-container.append(btn);
-});
-}
-
-function toggleService(s){
-const index=chosenServices.findIndex(x=>x.id===s.id);
-if(index>=0)chosenServices.splice(index,1);
-else chosenServices.push(s);
-
-renderServices();
-updateSummary();
-}
+function toggleService(s){const index=chosenServices.findIndex(x=>x.id===s.id);if(index>=0)chosenServices.splice(index,1);else chosenServices.push(s);chosenTime=null;$('sumtime').textContent='—';renderServices();updateSummary();drawTimes()}
 
 function updateSummary(){
-const container=$('sumservice');
-container.innerHTML='';
-
-if(!chosenServices.length){
-container.textContent='Seçilmedi';
-$('sumprice').textContent='—';
-return;
+  const container=$('sumservice');container.innerHTML='';
+  if(!chosenServices.length){container.textContent='Seçilmedi';$('sumprice').textContent='—';$('sumduration').textContent='—';return}
+  let min=0,max=0,dur=0;
+  chosenServices.forEach(s=>{
+    min+=Number(s.minPrice??s.price);
+    max+=Number(s.maxPrice??s.price);
+    dur+=Number(s.duration||30);
+    const tag=document.createElement('span');tag.className='tag';tag.append(document.createTextNode(s.name+' '));
+    const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.onclick=()=>toggleService(s);
+    tag.append(remove);container.append(tag);
+  });
+  $('sumduration').textContent=dur+' dk';
+  $('sumprice').textContent=(min===max?min.toLocaleString('tr-TR')+' TL':min.toLocaleString('tr-TR')+'–'+max.toLocaleString('tr-TR')+' TL');
 }
 
-let total=0,variable=false;
+function today(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+$('date').min=today();$('date').value=today();$('sumdate').textContent=today();
 
-chosenServices.forEach(s=>{
-total+=Number(s.price);
-if(s.variable)variable=true;
+async function loadBookedTimes(){slotLoadFailed=false;bookedTimes=[];if(!db){slotLoadFailed=true;return}const {data,error}=await db.rpc('get_booked_slots',{p_date:$('date').value});if(error){console.error(error);slotLoadFailed=true;return}bookedTimes=(data||[]).map(x=>String(x.booked_time).slice(0,5))}
 
-const tag=document.createElement('span');
-tag.className='tag';
-tag.append(document.createTextNode(s.name+' '));
-
-const remove=document.createElement('button');
-remove.type='button';
-remove.textContent='×';
-remove.onclick=()=>toggleService(s);
-
-tag.append(remove);
-container.append(tag);
-});
-
-$('sumprice').textContent=total.toLocaleString('tr-TR')+' TL'+(variable?'+':'');
-}
-
-function today(){
-const d=new Date();
-d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
-return d.toISOString().slice(0,10);
-}
-
-$('date').min=today();
-$('date').value=today();
-$('sumdate').textContent=today();
-
-async function loadBookedTimes(){
-slotLoadFailed=false;
-
-const {data,error}=await db.rpc('get_booked_slots',{p_date:$('date').value});
-
-if(error){
-console.error(error);
-slotLoadFailed=true;
-bookedTimes=[];
-return;
-}
-
-bookedTimes=(data||[]).map(x=>String(x.booked_time).slice(0,5));
-}
-
-/* GEÇMİŞ SAAT ENGELİ EKLENMİŞ YENİ FONKSİYON */
 async function drawTimes(){
-const container=$('times');
-container.innerHTML='<p class="muted">Saatler yükleniyor...</p>';
-
-await loadBookedTimes();
-container.innerHTML='';
-
-if(slotLoadFailed){
-container.textContent='Saat bilgileri yüklenemedi. Lütfen sayfayı yenileyin.';
-return;
+  const container=$('times');container.innerHTML='<p class="muted">Saatler yükleniyor...</p>';
+  await loadBookedTimes();container.innerHTML='';
+  const date=$('date').value,now=new Date(),selectedDate=new Date(date+'T00:00:00'),todayDate=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  slots.slice().sort().forEach(hour=>{
+    const isBooked=bookedTimes.includes(hour),isClosed=(blocked[date]||[]).includes(hour),slotDateTime=new Date(date+'T'+hour+':00'),isPast=selectedDate.getTime()===todayDate.getTime()&&slotDateTime.getTime()<=now.getTime(),occupied=isBooked||isClosed||isPast||slotLoadFailed;
+    const btn=document.createElement('button');btn.type='button';btn.className='time'+(chosenTime===hour&&!occupied?' selected':'');btn.disabled=occupied;
+    const time=document.createElement('span');time.textContent=hour;
+    const status=document.createElement('small');status.textContent=slotLoadFailed?'Bağlantı yok':isPast?'Geçti':isBooked?'Dolu':isClosed?'Kapalı':chosenTime===hour?'Seçili':'Müsait';
+    btn.append(time,status);
+    btn.onclick=()=>{if(occupied)return;chosenTime=hour;$('sumtime').textContent=hour;drawTimes()};
+    container.append(btn);
+  });
+  if(slotLoadFailed){const warning=document.createElement('p');warning.className='muted';warning.textContent='Saatleri görüntülemek için sunucu bağlantısı gerekli. Şu anda randevu alınamaz.';container.prepend(warning)}
+  if(!chosenServices.length){const hint=document.createElement('p');hint.className='muted';hint.textContent='Saatleri görmek için önce hizmet seçin.';container.prepend(hint)}
+  if(!$('adminSection').hidden)await drawAdminPanels();
 }
 
-const date=$('date').value;
-const now=new Date();
+$('date').onchange=()=>{chosenTime=null;$('sumdate').textContent=$('date').value;$('sumtime').textContent='—';drawTimes()};
 
-const selectedDate=new Date(date+'T00:00:00');
-const todayDate=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-
-slots.sort().forEach(hour=>{
-
-const isBooked=bookedTimes.includes(hour);
-const isClosed=(blocked[date]||[]).includes(hour);
-
-const slotDateTime=new Date(date+'T'+hour+':00');
-
-const isPast=
-selectedDate.getTime()===todayDate.getTime()
-&&slotDateTime.getTime()<=now.getTime();
-
-const occupied=isBooked||isClosed||isPast;
-
-const btn=document.createElement('button');
-btn.type='button';
-btn.className='time'+(chosenTime===hour&&!occupied?' selected':'');
-btn.disabled=occupied;
-
-const time=document.createElement('span');
-time.textContent=hour;
-
-const status=document.createElement('small');
-status.textContent=
-isPast?'Geçti':
-isBooked?'Dolu':
-isClosed?'Kapalı':
-chosenTime===hour?'Seçili':'Müsait';
-
-btn.append(time,status);
-
-btn.onclick=()=>{
-if(occupied)return;
-chosenTime=hour;
-$('sumtime').textContent=hour;
-drawTimes();
-};
-
-container.append(btn);
-});
-
-if(!$('adminSection').hidden)await drawAdminPanels();
-}
-
-$('date').onchange=()=>{
-chosenTime=null;
-$('sumdate').textContent=$('date').value;
-$('sumtime').textContent='—';
-drawTimes();
-};
-
-/* RANDEVU OLUŞTURMA */
 $('book').onclick=async()=>{
-const name=$('name').value.trim();
-const phone=$('phone').value.trim();
-const date=$('date').value;
-
-if(!chosenServices.length||!date||!chosenTime||!name||!phone){
-alert('Lütfen hizmet, tarih, saat, ad soyad ve telefon bilgilerini doldurun.');
-return;
-}
-
-if(slotLoadFailed){
-alert('Saat bilgileri alınamadı. Lütfen sayfayı yenileyin.');
-return;
-}
-
-/* KAYIT ANINDA GEÇMİŞ SAAT KONTROLÜ */
-const selectedDateTime=new Date(date+'T'+chosenTime+':00');
-
-if(selectedDateTime.getTime()<=new Date().getTime()){
-alert('Geçmiş bir saate randevu oluşturamazsınız. Lütfen ileri bir saat seçin.');
-chosenTime=null;
-$('sumtime').textContent='—';
-await drawTimes();
-return;
-}
-
-const timeAtSubmit=chosenTime;
-const serviceNames=chosenServices.map(s=>s.name).join(' + ');
-const totalPrice=chosenServices.reduce((sum,s)=>sum+Number(s.price),0);
-
-$('book').disabled=true;
-$('book').textContent='Kaydediliyor...';
-
-const {error}=await db.from('appointments').insert({
-customer_name:name,
-phone:phone,
-service:serviceNames,
-price:totalPrice,
-appointment_date:date,
-appointment_time:timeAtSubmit,
-status:'approved'
-});
-
-$('book').disabled=false;
-$('book').textContent='Randevu oluştur';
-
-if(error){
-console.error(error);
-
-if(error.code==='23505'){
-notice('Bu saat az önce doldu. Lütfen başka saat seçin.',true);
-}else{
-notice('Randevu kaydedilemedi. Biraz sonra tekrar deneyin.',true);
-}
-
-chosenTime=null;
-$('sumtime').textContent='—';
-await drawTimes();
-return;
-}
-
-notice(`✓ Randevunuz oluşturuldu: ${date} saat ${timeAtSubmit} · ${serviceNames} (${totalPrice} TL)`);
-
-chosenTime=null;
-$('sumtime').textContent='—';
-$('name').value='';
-$('phone').value='';
-
-await drawTimes();
+  const name=$('name').value.trim(),phone=cleanPhone($('phone').value),date=$('date').value;
+  if(!chosenServices.length||!date||!chosenTime){alert('Lütfen hizmet, tarih ve saat seçin.');return}
+  const valErr=validateCustomer(name,phone);
+  if(valErr){alert(valErr);return}
+  if(slotLoadFailed){alert('Saat bilgileri alınamadı. Lütfen sayfayı yenileyin.');return}
+  const selectedDateTime=new Date(date+'T'+chosenTime+':00');
+  if(selectedDateTime.getTime()<=new Date().getTime()){alert('Geçmiş bir saate randevu oluşturamazsınız. Lütfen ileri bir saat seçin.');chosenTime=null;$('sumtime').textContent='—';await drawTimes();return}
+  const timeAtSubmit=chosenTime,serviceNames=chosenServices.map(s=>s.name).join(' + '),totalPrice=chosenServices.reduce((sum,s)=>sum+Number(s.minPrice??s.price),0);
+  $('book').disabled=true;$('book').textContent='Kaydediliyor...';
+  const {error}=await db.from('appointments').insert({customer_name:name,phone:phone,service:serviceNames,price:totalPrice,appointment_date:date,appointment_time:timeAtSubmit,status:'approved'});
+  $('book').disabled=false;$('book').textContent='Randevu oluştur';
+  if(error){console.error(error);if(error.code==='23505')notice('Bu saat az önce doldu. Lütfen başka saat seçin.',true);else notice('Randevu kaydedilemedi. Biraz sonra tekrar deneyin.',true);chosenTime=null;$('sumtime').textContent='—';await drawTimes();return}
+  notice(`✓ Randevunuz oluşturuldu ve onaylandı: ${date} saat ${timeAtSubmit} · ${serviceNames} (${totalPrice} TL)`);
+  try{await db.functions.invoke('send-appointment-push',{body:{action:'notify',appointment:{customer_name:name,service:serviceNames,price:totalPrice,appointment_date:date,appointment_time:timeAtSubmit}}})}catch(pushErr){console.warn('Push bildirim çağrısı başarısız',pushErr)}
+  chosenTime=null;$('sumtime').textContent='—';$('name').value='';$('phone').value='';await drawTimes();
 };
 
-/* YÖNETİCİ */
-async function openAdmin(){
-$('adminSection').hidden=false;
-await drawAdminPanels();
-$('adminSection').scrollIntoView({behavior:'smooth'});
-}
-
-$('adminBtn').onclick=async()=>{
-const email=$('adminEmail').value.trim();
-const password=$('adminPassword').value;
-
-if(!email||!password){
-alert('E-posta ve şifrenizi girin.');
-return;
-}
-
-$('adminBtn').disabled=true;
-const {data,error}=await db.auth.signInWithPassword({email,password});
-$('adminBtn').disabled=false;
-
-if(error){
-alert('Giriş başarısız. E-posta veya şifreyi kontrol edin.');
-return;
-}
-
-adminSession=data.session;
-$('adminPassword').value='';
-$('loginContent').classList.remove('open');
-await openAdmin();
+$('queryBtn').onclick=async()=>{
+  const phone=cleanPhone($('queryPhone').value);
+  const resBox=$('queryResults');
+  if(phone.length<10){alert('Lütfen geçerli bir telefon numarası girin (10-11 hane).');return}
+  if(!db){resBox.innerHTML='<p class="muted">Sunucu bağlantısı yok.</p>';return}
+  resBox.innerHTML='<p class="muted">Randevular aranıyor...</p>';
+  const {data,error}=await db.from('appointments').select('*').eq('phone',phone).in('status',['approved','cancel_requested']).gte('appointment_date',today()).order('appointment_date').order('appointment_time');
+  if(error){
+    console.error(error);
+    resBox.innerHTML='<p class="muted">Sorgulama sırasında hata oluştu. Lütfen WhatsApp üzerinden iletişime geçin.</p>';
+    return;
+  }
+  if(!data||!data.length){
+    resBox.innerHTML='<p class="muted">Bu numaraya ait aktif (ileri tarihli) randevu bulunamadı.</p>';
+    return;
+  }
+  resBox.innerHTML='';
+  data.forEach(item=>{
+    const card=document.createElement('div');card.className='query-item';
+    const timeShort=String(item.appointment_time).slice(0,5);
+    const isPendingCancel=item.status==='cancel_requested';
+    card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div><b>${item.appointment_date} · ${timeShort}</b><br><span style="color:var(--muted)">${item.service} (${item.price} TL)</span></div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <a class="wa-btn" href="https://wa.me/905011203639?text=${encodeURIComponent('Merhaba Aybüke Hanım, '+item.appointment_date+' saat '+timeShort+' tarihli randevum için iptal talebi oluşturdum. İsim: '+item.customer_name)}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>`;
+    const btnWrap=card.querySelector('div > div:last-child');
+    if(isPendingCancel){
+      const badge=document.createElement('span');
+      badge.className='cancel-badge';
+      badge.style.marginBottom='0';
+      badge.textContent='İptal Onayı Bekleniyor';
+      btnWrap.prepend(badge);
+    }else{
+      const reqBtn=document.createElement('button');
+      reqBtn.className='secondary';
+      reqBtn.textContent='İptal Talebi Gönder';
+      reqBtn.onclick=async()=>{
+        if(!confirm('Randevunuz için işletmeye iptal talebi gönderilsin mi? İşletme onayladığında randevunuz iptal edilecektir.'))return;
+        reqBtn.disabled=true;reqBtn.textContent='Gönderiliyor...';
+        const {error:updErr}=await db.from('appointments').update({status:'cancel_requested'}).eq('id',item.id);
+        if(updErr){
+          console.error(updErr);
+          alert('İptal talebi gönderilemedi. Lütfen WhatsApp butonunu kullanın.');
+          reqBtn.disabled=false;reqBtn.textContent='İptal Talebi Gönder';
+          return;
+        }
+        try{
+          await db.functions.invoke('send-appointment-push',{
+            body:{
+              action:'notify',
+              appointment:{
+                customer_name:'⚠️ İPTAL TALEBİ: '+item.customer_name,
+                service:'İptal Onayı Bekliyor · '+item.service,
+                price:item.price,
+                appointment_date:item.appointment_date,
+                appointment_time:timeShort
+              }
+            }
+          });
+        }catch(pushErr){console.warn('İptal push bildirimi gönderilemedi',pushErr)}
+        alert('İptal talebiniz işletmeye iletildi. Yönetici onayladığında randevunuz iptal edilecektir.');
+        $('queryBtn').click();
+      };
+      btnWrap.prepend(reqBtn);
+    }
+    resBox.append(card);
+  });
 };
 
+async function openAdmin(){$('adminSection').hidden=false;await drawAdminPanels();$('adminSection').scrollIntoView({behavior:'smooth'})}
+$('adminBtn').onclick=async()=>{if(!db){alert('Sunucu bağlantısı kurulamadı. Lütfen sayfayı yenileyin.');return}const email=$('adminEmail').value.trim(),password=$('adminPassword').value;if(!email||!password){alert('E-posta ve şifrenizi girin.');return}$('adminBtn').disabled=true;const {data,error}=await db.auth.signInWithPassword({email,password});$('adminBtn').disabled=false;if(error){alert('Giriş başarısız. E-posta veya şifreyi kontrol edin.');return}adminSession=data.session;$('adminPassword').value='';$('adminLogin').classList.remove('visible');await openAdmin()};
 $('closeAdminBtn').onclick=()=>$('adminSection').hidden=true;
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();adminSession=null;$('adminSection').hidden=true;alert('Güvenli çıkış yapıldı.')};
 
-$('logoutBtn').onclick=async()=>{
-await db.auth.signOut();
-adminSession=null;
-$('adminSection').hidden=true;
-alert('Güvenli çıkış yapıldı.');
-};
-
-async function drawAdminPanels(){
-if(!adminSession)return;
-drawAdminSlots();
-drawAdminServices();
-await drawBookings();
-}
+async function drawAdminPanels(){if(!adminSession)return;drawAdminSlots();drawAdminServices();await drawBookings()}
 
 function drawAdminSlots(){
-const date=$('date').value;
-$('adminSelectedDate').textContent=date;
-const container=$('adminSlots');
-container.innerHTML='';
-
-const closed=blocked[date]||[];
-
-slots.sort().forEach(hour=>{
-const pill=document.createElement('span');
-pill.className='slot-pill'+(closed.includes(hour)?' closed':'');
-
-const label=document.createElement('b');
-label.textContent=hour;
-
-const toggle=document.createElement('button');
-toggle.className='secondary';
-toggle.style.padding='2px 6px';
-toggle.textContent=closed.includes(hour)?'Aç':'Kapat';
-
-toggle.onclick=async()=>{
-if(!blocked[date])blocked[date]=[];
-
-const i=blocked[date].indexOf(hour);
-if(i>=0)blocked[date].splice(i,1);
-else blocked[date].push(hour);
-
-save('aybukeBlocked_v5',blocked);
-
-if(chosenTime===hour){
-chosenTime=null;
-$('sumtime').textContent='—';
+  const date=$('date').value;$('adminSelectedDate').textContent=date;
+  const container=$('adminSlots');container.innerHTML='';
+  const closed=blocked[date]||[];
+  slots.slice().sort().forEach(hour=>{
+    const pill=document.createElement('span');pill.className='slot-pill'+(closed.includes(hour)?' closed':'');
+    const label=document.createElement('b');label.textContent=hour;
+    const toggle=document.createElement('button');toggle.className='secondary';toggle.style.padding='2px 6px';toggle.textContent=closed.includes(hour)?'Aç':'Kapat';
+    toggle.onclick=async()=>{if(!blocked[date])blocked[date]=[];const i=blocked[date].indexOf(hour);if(i>=0)blocked[date].splice(i,1);else blocked[date].push(hour);save('aybukeBlocked_v6',blocked);if(chosenTime===hour){chosenTime=null;$('sumtime').textContent='—'}await drawTimes()};
+    const remove=document.createElement('button');remove.textContent='×';remove.style.cssText='border:0;background:none;color:#b94e79;font-weight:bold;cursor:pointer';
+    remove.onclick=async()=>{slots=slots.filter(x=>x!==hour);save('aybukeSlots_v6',slots);if(chosenTime===hour){chosenTime=null;$('sumtime').textContent='—'}await drawTimes()};
+    pill.append(label,toggle,remove);container.append(pill);
+  });
 }
 
-await drawTimes();
-};
-
-const remove=document.createElement('button');
-remove.textContent='×';
-remove.style.cssText='border:0;background:none;color:#b94e79;font-weight:bold';
-
-remove.onclick=async()=>{
-slots=slots.filter(x=>x!==hour);
-save('aybukeSlots_v5',slots);
-
-if(chosenTime===hour){
-chosenTime=null;
-$('sumtime').textContent='—';
-}
-
-await drawTimes();
-};
-
-pill.append(label,toggle,remove);
-container.append(pill);
-});
-}
-
-$('addSlotBtn').onclick=async()=>{
-const value=$('newSlotInput').value;
-if(!value)return;
-
-if(!slots.includes(value)){
-slots.push(value);
-save('aybukeSlots_v5',slots);
-await drawTimes();
-}
-
-$('newSlotInput').value='';
-};
+$('addSlotBtn').onclick=async()=>{const value=$('newSlotInput').value;if(!value)return;if(!slots.includes(value)){slots.push(value);save('aybukeSlots_v6',slots);await drawTimes()}$('newSlotInput').value=''};
 
 function drawAdminServices(){
-const container=$('adminServices');
-container.innerHTML='';
-
-services.forEach((s,index)=>{
-const row=document.createElement('div');
-row.className='admin-row';
-
-const label=document.createElement('span');
-label.textContent=`${s.name} (${s.price} TL)`;
-
-const remove=document.createElement('button');
-remove.className='secondary';
-remove.textContent='Sil';
-
-remove.onclick=()=>{
-services.splice(index,1);
-save('aybukeServices_v5',services);
-chosenServices=chosenServices.filter(x=>x.id!==s.id);
-renderServices();
-updateSummary();
-drawAdminServices();
-};
-
-row.append(label,remove);
-container.append(row);
-});
+  const container=$('adminServices');container.innerHTML='';
+  services.forEach((s,index)=>{
+    const row=document.createElement('div');row.className='admin-row';
+    const label=document.createElement('span');label.textContent=`${s.name} (${s.label||s.price+' TL'} · ${s.duration||30} dk)`;
+    const btns=document.createElement('div');btns.style.display='flex';btns.style.gap='4px';
+    const edit=document.createElement('button');edit.className='secondary';edit.textContent='Düzenle';
+    edit.onclick=()=>{
+      const newP=prompt(s.name+' için yeni fiyat (TL):',s.price);
+      if(newP===null)return;
+      const pNum=Number(newP);
+      if(pNum>0){s.price=pNum;s.minPrice=pNum;s.maxPrice=pNum;s.label=pNum+' TL';}
+      const newD=prompt(s.name+' için yeni süre (dakika):',s.duration||30);
+      if(newD!==null && Number(newD)>0)s.duration=Number(newD);
+      save('aybukeServices_v6',services);renderServices();updateSummary();drawAdminServices();
+    };
+    const remove=document.createElement('button');remove.className='secondary';remove.textContent='Sil';
+    remove.onclick=()=>{services.splice(index,1);save('aybukeServices_v6',services);chosenServices=chosenServices.filter(x=>x.id!==s.id);renderServices();updateSummary();drawAdminServices();drawTimes()};
+    btns.append(edit,remove);row.append(label,btns);container.append(row);
+  });
 }
 
-/* YENİ HİZMET EKLE */
 $('addSrvBtn').onclick=()=>{
-const name=$('newSrvName').value.trim();
-const price=Number($('newSrvPrice').value);
-
-if(!name||!price||price<1){
-alert('Hizmet adı ve fiyat girin.');
-return;
-}
-
-services.push({id:'s'+Date.now(),name,price,label:price+' TL'});
-save('aybukeServices_v5',services);
-
-$('newSrvName').value='';
-$('newSrvPrice').value='';
-renderServices();
-drawAdminServices();
+  const name=$('newSrvName').value.trim(),price=Number($('newSrvPrice').value),duration=Number($('newSrvDuration').value)||30;
+  if(!name||!price||price<1){alert('Hizmet adı ve fiyat girin.');return}
+  services.push({id:'s'+Date.now(),name,price,minPrice:price,maxPrice:price,duration,label:price+' TL'});
+  save('aybukeServices_v6',services);
+  $('newSrvName').value='';$('newSrvPrice').value='';$('newSrvDuration').value='30';
+  renderServices();drawAdminServices();
 };
 
-/* RANDEVULAR */
+function updateStats(bookings){
+  const nowStr=today();
+  const nowDate=new Date(nowStr+'T00:00:00');
+  const dayOfWeek=nowDate.getDay()===0?7:nowDate.getDay();
+  const weekStart=new Date(nowDate);weekStart.setDate(nowDate.getDate()-(dayOfWeek-1));
+  const monthPrefix=nowStr.slice(0,7);
+
+  let tSum=0,tCnt=0,wSum=0,wCnt=0,mSum=0,mCnt=0,allSum=0,allCnt=bookings.length;
+  bookings.forEach(b=>{
+    const p=Number(b.price)||0;
+    allSum+=p;
+    if(b.appointment_date===nowStr){tSum+=p;tCnt++}
+    const bDate=new Date(b.appointment_date+'T00:00:00');
+    if(bDate>=weekStart && bDate<=new Date(weekStart.getTime()+6*86400000)){wSum+=p;wCnt++}
+    if(String(b.appointment_date).startsWith(monthPrefix)){mSum+=p;mCnt++}
+  });
+  $('statToday').textContent=tSum.toLocaleString('tr-TR')+' TL';$('statTodayCount').textContent=tCnt+' randevu';
+  $('statWeek').textContent=wSum.toLocaleString('tr-TR')+' TL';$('statWeekCount').textContent=wCnt+' randevu';
+  $('statMonth').textContent=mSum.toLocaleString('tr-TR')+' TL';$('statMonthCount').textContent=mCnt+' randevu';
+  $('statTotal').textContent=allSum.toLocaleString('tr-TR')+' TL';$('statTotalCount').textContent=allCnt+' randevu';
+}
+
 async function drawBookings(){
-const list=$('bookingList');
-list.textContent='Randevular yükleniyor...';
+  const list=$('bookingList');list.textContent='Randevular yükleniyor...';
+  const {data,error}=await db.from('appointments').select('*').in('status',['approved','cancel_requested']).order('appointment_date',{ascending:false}).order('appointment_time');
+  if(error){console.error(error);list.textContent='Randevular yüklenemedi. Yönetici girişini kontrol edin.';return}
+  const allRows=data||[];
+  updateStats(allRows);
+  list.innerHTML='';
+  if(!allRows.length){list.textContent='Kayıtlı randevu bulunmuyor.';return}
 
-const {data,error}=await db.from('appointments')
-.select('*')
-.eq('status','approved')
-.order('appointment_date')
-.order('appointment_time');
+  allRows.sort((a,b)=>{
+    if(a.status==='cancel_requested' && b.status!=='cancel_requested')return -1;
+    if(a.status!=='cancel_requested' && b.status==='cancel_requested')return 1;
+    return 0;
+  });
 
-if(error){
-console.error(error);
-list.textContent='Randevular yüklenemedi. Yönetici girişini kontrol edin.';
-return;
+  const wrap=document.createElement('div');wrap.className='booking-table-wrap';
+  const table=document.createElement('table');table.className='booking-table';
+  const thead=document.createElement('thead');thead.innerHTML='<tr><th>Tarih</th><th>Saat</th><th>Müşteri</th><th>Telefon</th><th>Hizmet</th><th>Ücret</th><th>WhatsApp</th><th>İşlem</th></tr>';
+  table.append(thead);
+  const tbody=document.createElement('tbody');
+  const todayDate=new Date(today()+'T00:00:00');
+
+  allRows.forEach(booking=>{
+    const tr=document.createElement('tr');
+    const isCancelReq=booking.status==='cancel_requested';
+    if(isCancelReq)tr.className='cancel-row';
+    const timeShort=String(booking.appointment_time).slice(0,5);
+
+    const tdDate=document.createElement('td');
+    if(isCancelReq){
+      const badge=document.createElement('div');badge.className='cancel-badge';badge.textContent='⚠️ İPTAL TALEBİ';
+      tdDate.append(badge);
+    }
+    tdDate.append(document.createTextNode(booking.appointment_date||''));
+    tr.append(tdDate);
+
+    [timeShort,booking.customer_name,booking.phone,booking.service,booking.price+' TL'].forEach(value=>{
+      const td=document.createElement('td');td.textContent=value??'';tr.append(td);
+    });
+
+    const waTd=document.createElement('td');
+    const waPhone=formatWaPhone(booking.phone);
+    const bDate=new Date(booking.appointment_date+'T00:00:00');
+    const diffDays=Math.floor((todayDate-bDate)/86400000);
+
+    const remindMsg=`Merhaba ${booking.customer_name} 🌸 AYBÜKE NAILS ART'tan ${booking.appointment_date} tarihinde saat ${timeShort} için (${booking.service}) randevunuzu hatırlatmak isteriz. Görüşmek üzere! 💅`;
+    const remindLink=document.createElement('a');
+    remindLink.className='wa-btn';remindLink.target='_blank';remindLink.rel='noopener';
+    remindLink.href=`https://wa.me/${waPhone}?text=${encodeURIComponent(remindMsg)}`;
+    remindLink.textContent='Hatırlat';
+    waTd.append(remindLink);
+
+    if(diffDays>=18){
+      const maintMsg=`Merhaba ${booking.customer_name} ✨ AYBÜKE NAILS ART'taki son işleminizin üzerinden ${diffDays} gün geçti. Tırnak bakım ve yenileme zamanınız geldi! Yeni randevunuzu sitemizden kolayca oluşturabilirsiniz 💅🌸`;
+      const maintLink=document.createElement('a');
+      maintLink.className='wa-btn maint';maintLink.target='_blank';maintLink.rel='noopener';maintLink.style.marginLeft='4px';
+      maintLink.href=`https://wa.me/${waPhone}?text=${encodeURIComponent(maintMsg)}`;
+      maintLink.textContent=`Bakım (${diffDays}g)`;
+      waTd.append(maintLink);
+    }
+    tr.append(waTd);
+
+    const action=document.createElement('td');
+    if(isCancelReq){
+      const appBtn=document.createElement('button');
+      appBtn.className='btn-approve-cancel';appBtn.textContent='İptali Onayla';
+      appBtn.onclick=async()=>{
+        if(!confirm('Müşterinin iptal talebini onaylayıp randevuyu silmek istiyor musunuz?'))return;
+        const {error:delErr}=await db.from('appointments').delete().eq('id',booking.id);
+        if(delErr){alert('Randevu silinemedi.');console.error(delErr);return}
+        await drawBookings();await drawTimes();
+      };
+      const rejBtn=document.createElement('button');
+      rejBtn.className='btn-reject-cancel';rejBtn.textContent='Reddet';
+      rejBtn.onclick=async()=>{
+        const {error:updErr}=await db.from('appointments').update({status:'approved'}).eq('id',booking.id);
+        if(updErr){alert('İşlem başarısız.');console.error(updErr);return}
+        await drawBookings();await drawTimes();
+      };
+      action.append(appBtn,rejBtn);
+    }else{
+      const cancel=document.createElement('button');cancel.className='secondary';cancel.textContent='İptal Et';
+      cancel.onclick=async()=>{if(!confirm('Bu randevuyu iptal etmek istiyor musunuz?'))return;const {error:deleteError}=await db.from('appointments').delete().eq('id',booking.id);if(deleteError){alert('Randevu silinemedi.');console.error(deleteError);return}await drawBookings();await drawTimes()};
+      action.append(cancel);
+    }
+    tr.append(action);tbody.append(tr);
+  });
+  table.append(tbody);wrap.append(table);list.append(wrap);
 }
 
-list.innerHTML='';
+$('exportBtn').onclick=async()=>{const {data,error}=await db.from('appointments').select('*').in('status',['approved','cancel_requested']).order('appointment_date').order('appointment_time');if(error){alert('Randevular dışa aktarılamadı.');return}const rows=[['Ad','Telefon','Tarih','Saat','Hizmetler','Toplam Fiyat','Durum'],...(data||[]).map(r=>[r.customer_name,r.phone,r.appointment_date,String(r.appointment_time).slice(0,5),r.service,r.price,r.status==='cancel_requested'?'İptal Bekliyor':'Onaylı'])];const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('
+');const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='aybuke-nails-art-randevular.csv';a.click();URL.revokeObjectURL(url)};
 
-if(!data||!data.length){
-list.textContent='Kayıtlı randevu bulunmuyor.';
-return;
-}
+const PUSH_PUBLIC_KEY='BK1opoPFnsrwI9Pe9B6wzJZORcekYEW72F-JfYdOSuAWmFXT3r1IysJg7N9De8ifr4vsX_c-OqrZLz6oxLCrlyE';
+function b64urlToBytes(s){const p='='.repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+function pushNotice(t){const e=$('pushMsg');e.textContent=t;e.style.display='block'}
+$('pushEnable').onclick=async()=>{try{if(!('serviceWorker'in navigator)||!('PushManager'in window)){pushNotice('Bu tarayıcı push bildirim desteği sunmuyor.');return}const permission=await Notification.requestPermission();if(permission!=='granted'){pushNotice('Bildirim izni verilmedi.');return}const reg=await navigator.serviceWorker.register('/sw.js');let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64urlToBytes(PUSH_PUBLIC_KEY)});const {error}=await db.functions.invoke('send-appointment-push',{body:{action:'subscribe',subscription:sub.toJSON(),device_label:/iPhone|iPad/i.test(navigator.userAgent)?'iPhone/iPad':'Android/browser'}});if(error)throw error;pushNotice('Bildirimler bu cihazda açıldı!');$('pushEnable').textContent='Bildirimler açık';$('pushEnable').disabled=true}catch(e){console.error(e);pushNotice('Kurulum başarısız: '+(e.message||e))}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(console.warn);
 
-data.forEach(booking=>{
-const item=document.createElement('div');
-item.className='booking';
-
-const details=document.createElement('div');
-details.textContent=`${booking.appointment_date} ${String(booking.appointment_time).slice(0,5)} · ${booking.customer_name} (${booking.phone})`;
-
-const service=document.createElement('div');
-service.style.color='var(--pink)';
-service.textContent=`${booking.service} · ${booking.price} TL`;
-
-const cancel=document.createElement('button');
-cancel.className='secondary';
-cancel.style.marginTop='7px';
-cancel.textContent='İptal Et';
-
-cancel.onclick=async()=>{
-if(!confirm('Bu randevuyu iptal etmek istiyor musunuz?'))return;
-
-const {error:deleteError}=await db.from('appointments').delete().eq('id',booking.id);
-
-if(deleteError){
-alert('Randevu silinemedi.');
-console.error(deleteError);
-return;
-}
-
-await drawBookings();
-await drawTimes();
-};
-
-item.append(details,service,cancel);
-list.append(item);
-});
-}
-
-/* CSV DIŞA AKTAR */
-$('exportBtn').onclick=async()=>{
-const {data,error}=await db.from('appointments')
-.select('*')
-.eq('status','approved')
-.order('appointment_date')
-.order('appointment_time');
-
-if(error){
-alert('Randevular dışa aktarılamadı.');
-return;
-}
-
-const rows=[
-['Ad','Telefon','Tarih','Saat','Hizmetler','Toplam Fiyat'],
-...(data||[]).map(r=>[
-r.customer_name,
-r.phone,
-r.appointment_date,
-String(r.appointment_time).slice(0,5),
-r.service,
-r.price
-])
-];
-
-const csv=rows.map(row=>
-row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')
-).join('\n');
-
-const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download='aybuke-nails-art-randevular.csv';
-a.click();
-URL.revokeObjectURL(url);
-};
-
-/* BAŞLANGIÇ */
-async function start(){
-renderServices();
-updateSummary();
-
-const {data}=await db.auth.getSession();
-adminSession=data.session;
-
-await drawTimes();
-}
-
-start();
+async function start(){renderServices();updateSummary();if(db){try{const {data}=await db.auth.getSession();adminSession=data.session}catch(e){console.error('Oturum kontrolü başarısız',e)}}await drawTimes();if(!db)notice('Sunucu bağlantısı kurulamadı. Hizmetler görüntüleniyor ancak randevu kaydı şu anda kapalı.',true)}start();
 })();
 </script>
-
 </body>
 </html>
