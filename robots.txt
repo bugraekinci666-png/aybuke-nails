@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aybuke-nails-art.pages.dev/sitemap.xml
