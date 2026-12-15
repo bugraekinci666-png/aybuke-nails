@@ -75,6 +75,56 @@ input,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:
 .seo-info{position:relative;z-index:1;max-width:920px;margin:0 auto 12px;padding:0 14px}.seo-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}.seo-card{background:#fff9fc;border:1px solid var(--line);border-radius:14px;padding:12px}.seo-card h3{font-size:14px;color:var(--dark);margin:0 0 6px}.seo-card p{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
 footer{position:relative;z-index:1;text-align:center;padding:24px;color:var(--muted);font-size:12px}
 @media(max-width:740px){main,.admin-grid,.seo-info-grid{grid-template-columns:1fr}.summary{position:static}.stats-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:440px){.services{grid-template-columns:1fr}.timegrid{grid-template-columns:repeat(3,1fr)}.brand-title{font-size:58px}.brand-title span{letter-spacing:6px}.social{top:12px;right:12px;gap:5px}.social a,.social button{width:33px;height:33px}header{padding-top:65px}}
+  /* Fotoğraf Galerisi ve Büyütme */
+.tirnak-galeri {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 16px 15px 16px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.tirnak-galeri::-webkit-scrollbar {
+  display: none;
+}
+.tirnak-foto-kart {
+  flex: 0 0 108px;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(158, 59, 98, 0.1);
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+.lightbox-pencere {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(18, 10, 14, 0.9);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.lightbox-pencere.acik {
+  display: flex;
+}
+.lightbox-pencere img {
+  max-width: 92%;
+  max-height: 80vh;
+  border-radius: 16px;
+  object-fit: contain;
+}
+.lightbox-kapat {
+  position: absolute;
+  top: 30px;
+  right: 25px;
+  color: #fff;
+  font-size: 36px;
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -88,7 +138,14 @@ footer{position:relative;z-index:1;text-align:center;padding:24px;color:var(--mu
 </div>
 <h1 class="brand-title">AYBÜKE<span>NAILS ART</span></h1><div class="brand-line"></div><p class="brand-slogan">Güzellik parmaklarının ucunda · Yozgat Protez Tırnak &amp; Nail Art</p>
 </header>
-
+<div class="tirnak-galeri">
+  <img src="foto1.jpg" alt="Protez Tırnak" class="tirnak-foto-kart" onclick="fotoyuBuyut(this.src)">
+  <img src="foto2.jpg" alt="Nail Art" class="tirnak-foto-kart" onclick="fotoyuBuyut(this.src)">
+  <img src="foto3.jpg" alt="Kalıcı Oje" class="tirnak-foto-kart" onclick="fotoyuBuyut(this.src)">
+  <img src="foto4.jpg" alt="Protez Tırnak Modeli" class="tirnak-foto-kart" onclick="fotoyuBuyut(this.src)">
+  <img src="foto5.jpg" alt="Nail Art Tasarımı" class="tirnak-foto-kart" onclick="fotoyuBuyut(this.src)">
+  <img src="foto6.jpg" alt="Tırnak Tasarımı" class="tirnak-foto-kart" onclick="fotoyuBuyut(this.src)">
+</div>
 <div id="adminLogin"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div class="admin-login-title">İŞLETME YÖNETİMİ</div><button id="hideLoginBtn" class="secondary" type="button">Kapat</button></div><input id="adminEmail" type="email" placeholder="Yönetici e-posta"><input id="adminPassword" type="password" placeholder="Şifre"><button id="adminBtn" class="primary">Yönetici Paneline Gir</button></div></div>
 
 <main>
@@ -547,6 +604,17 @@ function syncGcal(payload){
 }
 async function start(){renderServices();updateSummary();if(db){try{const {data}=await db.auth.getSession();adminSession=data.session}catch(e){console.error('Oturum kontrolü başarısız',e)}}await drawTimes();if(!db)notice('Sunucu bağlantısı kurulamadı. Hizmetler görüntüleniyor ancak randevu kaydı şu anda kapalı.',true)}start();
 })();
+  function fotoyuBuyut(src) {
+  document.getElementById('buyukGorsel').src = src;
+  document.getElementById('buyukEkran').classList.add('acik');
+}
+function fotoyuKapat() {
+  document.getElementById('buyukEkran').classList.remove('acik');
+}
 </script>
+  <div id="buyukEkran" class="lightbox-pencere" onclick="fotoyuKapat()">
+  <span class="lightbox-kapat">&times;</span>
+  <img id="buyukGorsel" src="" alt="Büyük Görünüm">
+</div>
 </body>
 </html>
